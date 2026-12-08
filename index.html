@@ -127,6 +127,49 @@ textarea{min-height:110px;resize:vertical}
 .gitem .btns{margin-top:8px}.gitem .btn{min-height:38px;font-size:14px}
 .note{font-size:14px;color:var(--mut);margin:0}
 #prLoad:empty{display:none}
+/* ---- refined look ---- */
+body{background:radial-gradient(1200px 500px at 85% -10%,light-dark(#efe3cf,#2a2219) 0,transparent 60%),var(--bg);background-attachment:fixed}
+.top{background:linear-gradient(180deg,rgba(29,31,35,.94),rgba(29,31,35,.94)),repeating-conic-gradient(#3a2a1d 0 25%,#1d1f23 0 50%) 0 0/56px 56px;padding:16px max(4vw,16px) 14px;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#a8754d,#ecd6b3,#a8754d)}
+.brand{align-items:center}.brand .logo{width:38px;height:38px;flex:none;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
+.brand h1{cursor:pointer;background:linear-gradient(180deg,#fff,#e9d6b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{gap:6px;margin-top:14px}
+nav button{border-radius:999px;padding:9px 16px;min-height:42px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:background .2s,color .2s}
+nav button:hover{background:rgba(255,255,255,.13);color:#fff}
+nav button[aria-selected=true]{background:linear-gradient(180deg,#f3e3c7,#e2c79d);color:#2a1d12;border-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.card,.fb,.item,.gitem{box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px light-dark(rgba(60,40,20,.07),rgba(0,0,0,.3));border-radius:14px}
+.item{transition:transform .15s,border-color .15s}.item:hover{transform:translateY(-1px)}
+.btn{border-radius:12px;transition:transform .1s,box-shadow .2s,border-color .2s}.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(180deg,light-dark(#3a6ee8,#7aa6ff),light-dark(#1f4fc4,#5b8cf5));box-shadow:0 3px 10px rgba(36,89,214,.35)}
+.sq.l{background:linear-gradient(135deg,#f1ddbd,#e6cba3)}.sq.d{background:linear-gradient(135deg,#b58258,#9d6a43)}
+.board{box-shadow:0 0 0 3px #2e1e13,0 0 0 9px #6b4529,0 0 0 11px #2e1e13,0 22px 44px rgba(0,0,0,.35)}
+.evb{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.badge{border-radius:999px;padding:2px 10px}
+.status{font-size:18px}
+/* ---- home ---- */
+.home{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 56px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:stretch;margin-bottom:clamp(20px,3vw,34px)}
+.hcard{position:relative;overflow:hidden;border-radius:22px;padding:clamp(22px,3.4vw,40px);color:#f6efe3;background:radial-gradient(500px 300px at 100% 100%,rgba(236,214,179,.18),transparent 70%),linear-gradient(135deg,#2a1d12,#4a3222 60%,#6b4529);box-shadow:0 18px 44px rgba(42,29,18,.35)}
+.hcard h2{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:14ch}
+.hcard p{margin:0 0 22px;color:#e3d3bb;max-width:42ch;position:relative}
+.hcard .btns{position:relative;z-index:1}.hcard .btn{border:0}.hcard .btn:not(.pri){background:rgba(255,255,255,.12);color:#fff}
+.hcard .bgk{position:absolute;right:-10px;bottom:-34px;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(170px,22vw,260px);line-height:1;color:rgba(236,214,179,.16);pointer-events:none}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px light-dark(rgba(60,40,20,.07),rgba(0,0,0,.3));display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.kpi small{color:var(--mut);font-size:14px}.kpi b{font-size:clamp(28px,3.4vw,38px);line-height:1;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--mut)}
+.sh{font-size:22px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.tile{position:relative;overflow:hidden;text-align:left;border:0;border-radius:20px;padding:22px 22px 20px;min-height:196px;cursor:pointer;color:#fff;background:linear-gradient(140deg,var(--a),var(--b));box-shadow:0 12px 30px color-mix(in srgb,var(--a) 40%,transparent);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px color-mix(in srgb,var(--a) 50%,transparent)}
+.tile:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tile b{font-size:22px;line-height:1.15;position:relative;max-width:12ch}.tile small{font-size:15px;opacity:.88;max-width:calc(100% - 84px);position:relative;z-index:1}.tile .gl{font-size:112px!important;opacity:.85!important}
+.tile .chip{margin-top:auto;align-self:flex-start;position:relative;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.tile .gl{position:absolute;right:-6px;bottom:-18px;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:130px;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 10px 24px rgba(0,0,0,.35);pointer-events:none;opacity:.95}
+.resume{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,30px);background:var(--pan);border:1px solid var(--line);border-left:6px solid #a8754d;border-radius:16px;padding:14px 18px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:150px}.tile .gl{font-size:120px}.kpi{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.tile,.item{transition:none}.tile:hover{transform:none}}
+
 [hidden]{display:none!important}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.bwrap{width:min(100%,640px)}}
 @media(max-width:600px){nav button{padding:10px 11px;font-size:14px;border-radius:10px;min-height:40px}nav button[aria-selected=true]{border-radius:10px}.top{padding-bottom:10px}.brand h1{font-size:26px}.brand p{display:none}.evb{width:9px}.stage{gap:6px}.board{box-shadow:0 0 0 4px #4a3222,0 8px 20px rgba(0,0,0,.25)}.mlist{columns:1}}
@@ -135,17 +178,20 @@ textarea{min-height:110px;resize:vertical}
 </head>
 <body>
 <header class="top">
- <div class="brand"><h1>King's Gambit</h1><p>Gioca, rivedi le tue partite e allenati con puzzle e aperture, con un allenatore che ti spiega il perché.</p></div>
+ <div class="brand"><img class="logo" src="icon.svg" alt="" id="logo"><h1 id="bh">King's Gambit</h1><p>Gioca, rivedi le tue partite e allenati con puzzle e aperture, con un allenatore che ti spiega il perché.</p></div>
  <nav role="tablist" aria-label="Sezioni">
-  <button role="tab" id="t-play" aria-selected="true">Gioca</button>
+  <button role="tab" id="t-home" aria-selected="true">Home</button>
+  <button role="tab" id="t-play" aria-selected="false">Gioca</button>
   <button role="tab" id="t-open" aria-selected="false">Lezioni aperture</button>
   <button role="tab" id="t-puz" aria-selected="false">Lezioni tattica</button>
+  <button role="tab" id="t-end" aria-selected="false">Lezioni finali</button>
   <button role="tab" id="t-pr" aria-selected="false">Puzzle</button>
   <button role="tab" id="t-arc" aria-selected="false">Partite</button>
   <button role="tab" id="t-ana" aria-selected="false">Analisi</button>
  </nav>
 </header>
-<main class="wrap">
+<section class="home" id="p-home"></section>
+<main class="wrap" id="mainw">
  <section>
   <div class="stage"><div class="evb" id="evb" title="Valutazione"><i id="evi" style="height:50%"></i></div>
    <div class="bwrap"><div class="board" id="board" aria-label="Scacchiera"></div></div></div>
@@ -205,6 +251,16 @@ textarea{min-height:110px;resize:vertical}
     <label class="tip" for="anPgn">PGN</label><textarea id="anPgn" spellcheck="false" placeholder="Incolla qui una partita in formato PGN"></textarea>
     <div class="btns" style="margin-top:8px"><button class="btn" id="anPgnB">Carica PGN</button><button class="btn" id="anCopy">Copia PGN</button><button class="btn" id="anSave">Salva nelle partite</button></div>
     <p class="note" id="anMsg" style="margin-top:8px"></p></div>
+  </div>
+  <div id="p-end" class="pan" hidden>
+   <div id="elist" class="list"></div>
+   <div id="eact" hidden class="pan">
+    <div class="card"><button class="btn" id="eback">← Tutti i finali</button>
+     <h2 id="ename" style="margin-top:12px"></h2><p id="egoal" class="tip" style="margin:0 0 8px"></p>
+     <details open><summary>Come si fa</summary><div id="etheory" style="font-size:15px"></div></details></div>
+    <div id="efeed" class="feed"></div>
+    <div class="btns"><button class="btn" id="ehint">Suggerimento</button><button class="btn pri" id="erst">Ricomincia</button></div>
+   </div>
   </div>
   <div id="p-open" class="pan" hidden>
    <div id="olist" class="list"></div>
@@ -402,7 +458,141 @@ const OPEN=[
 ['e4','Il Bianco occupa il centro.'],['d5','Attacchi subito il pedone e4.'],['exd5','Il Bianco cattura.'],
 ['Qxd5','Riprendi con la donna: è attiva, ma potrà essere attaccata.'],['Nc3','Il Bianco sviluppa con tempo, attaccando la donna.'],
 ['Qa5','La donna va su una casa sicura e inchioda il cavallo c3.'],['d4','Il Bianco occupa il centro.'],
-['Nf6','Sviluppi il cavallo.'],['Nf3','Il Bianco sviluppa.'],['c6','Prepari una ritirata per la donna in c7 e controlli b5 e d5.']]}];
+['Nf6','Sviluppi il cavallo.'],['Nf3','Il Bianco sviluppa.'],['c6','Prepari una ritirata per la donna in c7 e controlli b5 e d5.']]},
+{n:"Gambetto di Re",side:0,lv:"Intermedio",d:"Il gambetto più romantico: sacrifichi un pedone per aprire la colonna f e attaccare il re nero.",l:[
+["e4","Occupi il centro."],["e5","Il Nero risponde in modo simmetrico."],
+["f4","Il gambetto: offri il pedone f per deviare e5 e prendere il centro con d4."],["exf4","Il Nero accetta e ora ha un pedone in più."],
+["Nf3","Sviluppi e impedisci lo scacco di donna in h4."],["g5","Il Nero difende il pedone f4 con un altro pedone."],
+["h4","Attacchi subito la catena di pedoni per indebolirla."],["g4","Il Nero avanza e attacca il tuo cavallo."],
+["Ne5","Il cavallo salta in centro: è il Gambetto Kieseritzky."],["Nf6","Il Nero sviluppa e attacca e4."],
+["d4","Prendi il centro e apri la diagonale all'alfiere c1."],["d6","Il Nero caccia il cavallo da e5."],
+["Nd3","Il cavallo si ritira ma attacca f4."],["Nxe4","Il Nero prende un secondo pedone."],
+["Bxf4","Recuperi un pedone con un ottimo sviluppo: hai compenso con iniziativa e pezzi attivi."]]},
+{n:"Partita Scozzese",side:0,lv:"Principiante",d:"Apri subito il centro con d4: gioco libero e semplice da capire.",l:[
+["e4","Occupi il centro."],["e5","Risposta classica."],["Nf3","Attacchi e5."],["Nc6","Il Nero difende."],
+["d4","Apri subito il centro invece di sviluppare l'alfiere."],["exd4","Il Nero cambia."],
+["Nxd4","Riprendi con il cavallo, che è ben centralizzato."],["Bc5","Il Nero attacca il cavallo d4."],
+["Be3","Difendi d4 sviluppando un pezzo."],["Qf6","La donna aumenta la pressione su d4."],
+["c3","Rinforzi d4 con un pedone: ora il cavallo è solido."],["Nge7","Il Nero sviluppa senza bloccare la donna."],
+["Bc4","L'alfiere punta su f7."],["O-O","Il Nero arrocca."],["O-O","Anche tu metti il re al sicuro: posizione aperta e piacevole."]]},
+{n:"Gambetto Evans",side:0,lv:"Intermedio",d:"Nella Partita Italiana sacrifichi il pedone b per guadagnare tempi e costruire un centro forte.",l:[
+["e4","Occupi il centro."],["e5","Il Nero fa lo stesso."],["Nf3","Attacchi e5."],["Nc6","Il Nero difende."],
+["Bc4","L'alfiere punta su f7."],["Bc5","Il Nero punta su f2."],
+["b4","Il gambetto: offri un pedone per deviare l'alfiere nero."],["Bxb4","Il Nero accetta."],
+["c3","Attacchi l'alfiere guadagnando un tempo e prepari d4."],["Ba5","L'alfiere si ritira mantenendo la pressione su c3."],
+["d4","Ecco il centro: i tuoi pezzi si sviluppano con velocità."],["exd4","Il Nero apre il centro."],
+["O-O","Metti il re al sicuro prima di riprendere: hai molto gioco per il pedone."]]},
+{n:"Partita Viennese",side:0,lv:"Intermedio",d:"Sviluppi prima il cavallo in c3 e poi spingi f4, come un Gambetto di Re più preparato.",l:[
+["e4","Occupi il centro."],["e5","Risposta simmetrica."],["Nc3","Difendi e4 e controlli d5 prima di attaccare."],["Nf6","Il Nero sviluppa e attacca e4."],
+["f4","Spingi f4 per aprire la colonna f."],["d5","Il Nero contrattacca subito al centro: è la risposta migliore."],
+["fxe5","Prendi il pedone e guadagni spazio."],["Nxe4","Il cavallo nero si piazza forte in e4."],
+["Nf3","Sviluppi e difendi e5."],["Be7","Il Nero prepara l'arrocco."],
+["d3","Cacci il cavallo da e4."],["Nxc3","Il Nero cambia."],["bxc3","Riprendi verso il centro: hai spazio sul lato di re."]]},
+{n:"Partita dei Quattro Cavalli",side:0,lv:"Principiante",d:"Tutti i cavalli escono subito: un'apertura solida per imparare a sviluppare in modo armonico.",l:[
+["e4","Occupi il centro."],["e5","Il Nero risponde."],["Nf3","Attacchi e5."],["Nc6","Il Nero difende."],
+["Nc3","Sviluppi il secondo cavallo e difendi e4."],["Nf6","Simmetria: ora ci sono quattro cavalli in gioco."],
+["Bb5","L'alfiere inchioda il cavallo c6, come nella Spagnola."],["Bb4","Il Nero copia l'idea."],
+["O-O","Arrocchi subito."],["O-O","Il Nero arrocca."],["d3","Liberi l'alfiere c1 e consolidi e4."],["d6","Il Nero fa lo stesso."],
+["Bg5","Inchiodi il cavallo f6 alla donna."],["Bxc3","Il Nero cambia l'alfiere."],["bxc3","Riprendi: avrai la coppia degli alfieri e una struttura centrale solida."]]},
+{n:"Gambetto di Donna Accettato",side:0,lv:"Principiante",d:"Il Nero prende il pedone c4, ma tu lo riprendi facilmente e ottieni un bel centro.",l:[
+["d4","Occupi il centro."],["d5","Il Nero risponde."],["c4","Offri un pedone per deviare d5."],["dxc4","Il Nero accetta."],
+["Nf3","Sviluppi e impedisci e5."],["Nf6","Il Nero sviluppa."],["e3","Liberi l'alfiere per riprendere in c4."],["e6","Il Nero apre la diagonale al suo alfiere."],
+["Bxc4","Riprendi il pedone con un pezzo sviluppato."],["c5","Il Nero attacca il tuo centro."],
+["O-O","Metti il re al sicuro."],["a6","Il Nero prepara b5 per guadagnare spazio."],
+["dxc5","Cambi al centro: dopo ...Bxc5 la posizione è aperta e i tuoi pezzi sono attivi."],["Bxc5","Il Nero riprende."]]},
+{n:"Partita Inglese",side:0,lv:"Intermedio",d:"Inizi con c4 e controlli il centro dal lato: gioco flessibile e di manovra.",l:[
+["c4","Controlli d5 senza impegnare i pedoni centrali."],["e5","Il Nero occupa il centro: è come una Siciliana a colori invertiti."],
+["Nc3","Sviluppi e controlli d5."],["Nf6","Il Nero sviluppa."],["Nf3","Attacchi e5."],["Nc6","Il Nero difende."],
+["g3","Prepari il fianchetto: l'alfiere in g2 punterà sulla lunga diagonale."],["d5","Il Nero apre il centro."],
+["cxd5","Cambi."],["Nxd5","Il Nero riprende con il cavallo."],
+["Bg2","L'alfiere preme su d5 e sul lato di donna."],["Nb6","Il cavallo si ritira."],
+["O-O","Arrocchi."],["Be7","Il Nero prepara l'arrocco."],["d3","Una struttura solida: giocherai sul lato di donna con a4-a5 o b4."]]},
+{n:"Apertura Catalana",side:0,lv:"Avanzato",d:"Unisci il Gambetto di Donna e il fianchetto: l'alfiere g2 è la tua arma principale.",l:[
+["d4","Occupi il centro."],["Nf6","Il Nero sviluppa."],["c4","Guadagni spazio."],["e6","Il Nero prepara d5."],
+["g3","Fianchetto: l'alfiere in g2 premerà sulla diagonale a8-h1."],["d5","Il Nero occupa il centro."],
+["Bg2","L'alfiere è pronto."],["Be7","Il Nero sviluppa con calma."],["Nf3","Sviluppi."],["O-O","Il Nero arrocca."],
+["O-O","Anche tu arrocchi."],["dxc4","Il Nero prende il pedone c4."],
+["Qc2","La donna recupera il pedone."],["a6","Il Nero prepara b5 per tenerlo."],
+["Qxc4","Lo riprendi."],["b5","Il Nero guadagna spazio con tempo."],["Qc2","La donna torna e il tuo alfiere g2 resta fortissimo."],["Bb7","Il Nero contrasta l'alfiere sulla lunga diagonale."]]},
+{n:"Apertura Réti",side:0,lv:"Intermedio",d:"Inizi con il cavallo e il fianchetto: lasci al Nero il centro per poi attaccarlo.",l:[
+["Nf3","Sviluppi senza impegnarti."],["d5","Il Nero occupa il centro."],["g3","Prepari il fianchetto."],["Nf6","Il Nero sviluppa."],
+["Bg2","L'alfiere controlla la lunga diagonale."],["c6","Il Nero rinforza d5."],["O-O","Arrocchi subito."],["Bg4","Il Nero sviluppa l'alfiere fuori dalla catena."],
+["d3","Prepari e4."],["Nbd7","Il Nero sviluppa."],["Nbd2","Anche tu sviluppi e sostieni e4."],["e5","Il Nero prende il centro."],
+["e4","Ecco la spinta: attacchi il centro nero."]]},
+{n:"Siciliana Alapin (col Bianco)",side:0,lv:"Principiante",d:"Contro la Siciliana giochi c3 per costruire il centro con d4: evita la teoria più complicata.",l:[
+["e4","Occupi il centro."],["c5","La Siciliana."],["c3","Prepari d4 per riprendere con un pedone."],["Nf6","Il Nero attacca e4."],
+["e5","Cacci il cavallo e guadagni spazio."],["Nd5","Il cavallo si piazza in centro."],["d4","Costruisci il centro."],["cxd4","Il Nero cambia."],
+["Nf3","Sviluppi."],["Nc6","Il Nero sviluppa."],["cxd4","Riprendi: hai una bella coppia di pedoni centrali."],["d6","Il Nero attacca e5."],
+["Bc4","Attacchi il cavallo d5."],["Nb6","Il cavallo si ritira."],["Bb5","L'alfiere inchioda c6 e mantieni il centro."]]},
+{n:"Siciliana Dragone",side:8,lv:"Avanzato",d:"Fianchetto in g7: l'alfiere 'drago' spara sulla lunga diagonale. Partite taglienti con attacchi su lati opposti.",l:[
+["e4","Il Bianco occupa il centro."],["c5","La Siciliana: lotti per d4 da un lato."],["Nf3","Il Bianco sviluppa."],["d6","Controlli e5 e liberi l'alfiere c8."],
+["d4","Il Bianco apre il centro."],["cxd4","Cambi un pedone laterale per uno centrale."],["Nxd4","Il Bianco riprende."],["Nf6","Attacchi e4."],
+["Nc3","Il Bianco difende."],["g6","Prepari il fianchetto del drago."],["Be3","Il Bianco sviluppa."],["Bg7","Il drago sulla lunga diagonale."],
+["f3","Il Bianco prepara g4 e l'attacco."],["O-O","Arrocchi."],["Qd2","Il Bianco prepara l'arrocco lungo."],["Nc6","Sviluppi e attacchi d4."],
+["Bc4","L'alfiere punta su f7."],["Bd7","Colleghi le torri: attaccherai sulla colonna c."]]},
+{n:"Siciliana Sveshnikov",side:8,lv:"Avanzato",d:"Spingi e5 accettando un buco in d5 per avere pezzi attivi e gioco dinamico.",l:[
+["e4","Il Bianco occupa il centro."],["c5","La Siciliana."],["Nf3","Il Bianco sviluppa."],["Nc6","Sviluppi."],
+["d4","Il Bianco apre il centro."],["cxd4","Cambi."],["Nxd4","Il Bianco riprende."],["Nf6","Attacchi e4."],
+["Nc3","Il Bianco difende."],["e5","La mossa chiave: cacci il cavallo e prendi spazio."],
+["Ndb5","Il cavallo punta su d6."],["d6","Copri d6."],["Bg5","Il Bianco inchioda f6."],["a6","Cacci il cavallo b5."],
+["Na3","Il cavallo va sul bordo."],["b5","Togli la casa c4 al cavallo e guadagni spazio sul lato di donna."]]},
+{n:"Spagnola Berlinese",side:8,lv:"Intermedio",d:"La difesa più solida contro la Spagnola: porta a un finale senza donne difficile da battere.",l:[
+["e4","Il Bianco occupa il centro."],["e5","Rispondi."],["Nf3","Il Bianco attacca e5."],["Nc6","Difendi."],
+["Bb5","La Spagnola."],["Nf6","La Berlinese: attacchi e4."],["O-O","Il Bianco arrocca e lascia e4."],["Nxe4","Prendi il pedone."],
+["d4","Il Bianco apre il centro."],["Nd6","Il cavallo attacca l'alfiere b5."],["Bxc6","Il Bianco cambia."],["dxc6","Riprendi verso il centro e apri la colonna d."],
+["dxe5","Il Bianco caccia il cavallo."],["Nf5","Il cavallo trova una buona casa."],["Qxd8+","Il Bianco cambia le donne."],["Kxd8","Il re resta al centro, ma senza donne è al sicuro: hai la coppia degli alfieri."]]},
+{n:"Difesa Petrov",side:8,lv:"Intermedio",d:"Contrattacchi subito e4 invece di difendere e5: solida e simmetrica.",l:[
+["e4","Il Bianco occupa il centro."],["e5","Rispondi."],["Nf3","Il Bianco attacca e5."],["Nf6","Contrattacchi e4."],
+["Nxe5","Il Bianco prende."],["d6","Prima cacci il cavallo: prendere subito e4 sarebbe un errore."],["Nf3","Il cavallo torna."],["Nxe4","Ora recuperi il pedone."],
+["d4","Il Bianco occupa il centro."],["d5","Sostieni il cavallo e4."],["Bd3","Il Bianco attacca il cavallo."],["Nc6","Sviluppi."],
+["O-O","Il Bianco arrocca."],["Be7","Prepari l'arrocco: posizione solida e pari."]]},
+{n:"Due Cavalli (col Nero)",side:8,lv:"Intermedio",d:"Contro la Partita Italiana contrattacchi con il cavallo f6, accettando complicazioni.",l:[
+["e4","Il Bianco occupa il centro."],["e5","Rispondi."],["Nf3","Il Bianco attacca e5."],["Nc6","Difendi."],
+["Bc4","L'alfiere punta su f7."],["Nf6","I Due Cavalli: attacchi e4."],["Ng5","Il Bianco attacca f7."],["d5","Chiudi la diagonale dell'alfiere."],
+["exd5","Il Bianco prende."],["Na5","Non riprendi: attacchi l'alfiere."],["Bb5+","Il Bianco dà scacco."],["c6","Pari e attacchi l'alfiere."],
+["dxc6","Il Bianco prende."],["bxc6","Hai un pedone in meno ma molto sviluppo."],["Be2","L'alfiere si ritira."],["h6","Cacci il cavallo g5."],
+["Nf3","Il cavallo torna."],["e4","Guadagni spazio con tempo: ottimo compenso per il pedone."]]},
+{n:"Difesa Pirc",side:8,lv:"Intermedio",d:"Lasci il centro al Bianco, fianchetti l'alfiere e poi lo attacchi con ...e5 o ...c5.",l:[
+["e4","Il Bianco occupa il centro."],["d6","Controlli e5."],["d4","Il Bianco prende il centro."],["Nf6","Attacchi e4."],
+["Nc3","Il Bianco difende."],["g6","Prepari il fianchetto."],["Nf3","Il Bianco sviluppa."],["Bg7","L'alfiere preme su d4."],
+["Be2","Il Bianco sviluppa con calma."],["O-O","Arrocchi."],["O-O","Il Bianco arrocca."],["c6","Prepari b5 o ...Qc7 ed e5: attaccherai il centro."]]},
+{n:"Difesa Alekhine",side:8,lv:"Avanzato",d:"Provochi i pedoni bianchi ad avanzare per poi attaccarli: una difesa ipermoderna.",l:[
+["e4","Il Bianco occupa il centro."],["Nf6","Attacchi subito e4."],["e5","Il Bianco caccia il cavallo."],["Nd5","Il cavallo si piazza in centro."],
+["d4","Il Bianco prende spazio."],["d6","Attacchi e5."],["Nf3","Il Bianco difende."],["Bg4","Inchiodi il cavallo che difende e5."],
+["Be2","Il Bianco rompe l'inchiodatura."],["e6","Liberi l'alfiere f8."],["O-O","Il Bianco arrocca."],["Be7","Prepari l'arrocco."],
+["c4","Il Bianco caccia il cavallo."],["Nb6","Il cavallo si ritira ma preme su c4 e d5."]]},
+{n:"Difesa Slava",side:8,lv:"Principiante",d:"Sostieni d5 con c6: struttura solida e l'alfiere c8 esce prima di ...e6.",l:[
+["d4","Il Bianco occupa il centro."],["d5","Rispondi."],["c4","Il Gambetto di Donna."],["c6","La Slava: difendi d5 senza chiudere l'alfiere c8."],
+["Nf3","Il Bianco sviluppa."],["Nf6","Sviluppi."],["Nc3","Il Bianco aumenta la pressione."],["dxc4","Prendi il pedone."],
+["a4","Il Bianco impedisce b5."],["Bf5","Esce l'alfiere: è il vantaggio della Slava."],["e3","Il Bianco prepara Bxc4."],["e6","Ora chiudi la struttura con l'alfiere già fuori."],
+["Bxc4","Il Bianco riprende."],["Bb4","Inchiodi il cavallo c3."],["O-O","Il Bianco arrocca."],["O-O","Arrocchi: posizione solida."]]},
+{n:"Gambetto di Donna Rifiutato",side:8,lv:"Principiante",d:"La difesa classica: tieni d5 con e6, sviluppi con calma e arrocchi presto.",l:[
+["d4","Il Bianco occupa il centro."],["d5","Rispondi."],["c4","Il Bianco offre il pedone."],["e6","Lo rifiuti e sostieni d5."],
+["Nc3","Il Bianco aumenta la pressione."],["Nf6","Sviluppi."],["Bg5","Il Bianco inchioda il cavallo."],["Be7","Rompi l'inchiodatura."],
+["e3","Il Bianco libera l'alfiere."],["O-O","Arrocchi."],["Nf3","Il Bianco sviluppa."],["h6","Chiedi all'alfiere cosa vuole fare."],
+["Bh4","L'alfiere mantiene l'inchiodatura."],["b6","Prepari Bb7: il tuo alfiere 'cattivo' trova una diagonale."]]},
+{n:"Difesa Nimzo-Indiana",side:8,lv:"Intermedio",d:"Inchiodi il cavallo c3 per impedire e4: una delle difese più rispettate contro d4.",l:[
+["d4","Il Bianco occupa il centro."],["Nf6","Sviluppi."],["c4","Il Bianco guadagna spazio."],["e6","Liberi l'alfiere f8."],
+["Nc3","Il Bianco prepara e4."],["Bb4","La Nimzo: l'inchiodatura impedisce e4."],["e3","Il Bianco sceglie una struttura solida."],["O-O","Arrocchi."],
+["Bd3","Il Bianco sviluppa."],["d5","Occupi il centro."],["Nf3","Il Bianco sviluppa."],["c5","Attacchi d4."],
+["O-O","Il Bianco arrocca."],["Nc6","Aumenti la pressione su d4."]]},
+{n:"Difesa Ovest-Indiana",side:8,lv:"Intermedio",d:"Controlli e4 con l'alfiere in b7 o a6: solida e posizionale.",l:[
+["d4","Il Bianco occupa il centro."],["Nf6","Sviluppi."],["c4","Il Bianco guadagna spazio."],["e6","Prepari lo sviluppo."],
+["Nf3","Il Bianco evita la Nimzo."],["b6","Prepari il fianchetto di donna."],["g3","Il Bianco fianchetta."],["Ba6","Attacchi c4 dall'alfiere."],
+["b3","Il Bianco difende c4."],["Bb4+","Scacco che disturba lo sviluppo."],["Bd2","Il Bianco para."],["Be7","L'alfiere si ritira: la Bd2 è ora mal piazzata."],
+["Bg2","Il Bianco completa il fianchetto."],["c6","Prepari d5 con una struttura solida."]]},
+{n:"Difesa Grünfeld",side:8,lv:"Avanzato",d:"Lasci al Bianco un grande centro per attaccarlo con l'alfiere g7 e la spinta c5.",l:[
+["d4","Il Bianco occupa il centro."],["Nf6","Sviluppi."],["c4","Il Bianco guadagna spazio."],["g6","Prepari il fianchetto."],
+["Nc3","Il Bianco sviluppa."],["d5","La Grünfeld: attacchi subito il centro."],["cxd5","Il Bianco cambia."],["Nxd5","Riprendi."],
+["e4","Il Bianco costruisce un grande centro con tempo."],["Nxc3","Cambi i cavalli."],["bxc3","Il Bianco riprende verso il centro."],["Bg7","L'alfiere punta su d4 e c3."],
+["Nf3","Il Bianco sviluppa."],["c5","Attacchi il centro bianco."],["Be3","Il Bianco difende d4."],["Qa5","Premi su c3 e a2."],
+["Qd2","Il Bianco difende."],["Nc6","Aumenti la pressione su d4."]]},
+{n:"Difesa Olandese (Leningrado)",side:8,lv:"Avanzato",d:"Spingi f5 per controllare e4 e attaccare sul lato di re, con il fianchetto in g7.",l:[
+["d4","Il Bianco occupa il centro."],["f5","L'Olandese: controlli e4 e guadagni spazio sul lato di re."],["g3","Il Bianco fianchetta."],["Nf6","Sviluppi."],
+["Bg2","L'alfiere preme sulla lunga diagonale."],["g6","Anche tu fianchetti: è la variante Leningrado."],["Nf3","Il Bianco sviluppa."],["Bg7","L'alfiere in g7."],
+["O-O","Il Bianco arrocca."],["O-O","Arrocchi."],["c4","Il Bianco prende spazio."],["d6","Prepari e5."],
+["Nc3","Il Bianco sviluppa."],["Qe8","La donna va verso h5 per l'attacco, e prepara e5."]]}
+];
 const THEMES={fork:['Forchetta','Una forchetta è l\'attacco a due pezzi nello stesso momento con un solo pezzo: l\'avversario ne può salvare solo uno. Cavalli e donne sono specialisti, ma anche un pedone può farla.'],
 pin:['Inchiodatura','Un pezzo inchiodato non può muoversi senza esporre un pezzo più importante dietro di lui. Se dietro c\'è il re è proprio vietato muoverlo. Un pezzo inchiodato è un bersaglio: attaccalo!'],
 skewer:['Infilata','È il contrario dell\'inchiodatura: attacchi prima il pezzo più prezioso (spesso con uno scacco al re). Quando si sposta, catturi il pezzo che stava dietro.'],
@@ -444,7 +634,7 @@ function mkState(fen){return{pos:E.fromFen(fen),flip:false,sel:-1,tg:[],last:nul
 const PLAY=Object.assign(mkState(START),{over:null,moves:[],fens:[START],keys:[],feed:[],ana:null,gen:0,lvl:+store.get('lvl',2),col:store.get('col','w'),coach:store.get('coach',true),score:null});
 const OP=Object.assign(mkState(START),{idx:-1,i:0,wrong:0,feed:[],done:false});
 const PZ=Object.assign(mkState(START),{idx:-1,i:0,wrong:0,feed:[],done:false,solved:store.get('solved',[])});
-let mode='play';const cur=()=>({play:PLAY,open:OP,puz:PZ,pr:PR,arc:RVS,ana:AN})[mode];
+let mode='play';const cur=()=>({end:ENDS,home:PLAY,play:PLAY,open:OP,puz:PZ,pr:PR,arc:RVS,ana:AN})[mode];
 const PR=Object.assign(mkState(START),{on:false,list:null,kind:store.get('prKind','rated'),theme:store.get('prTh',''),z:null,i:0,fail:false,done:false,feed:[],stat:store.get('prStat',{r:1000,n:0,str:0,best:0,seen:[]}),rush:null,tok:0});
 const RVS=Object.assign(mkState(START),{on:false,g:null,ev:null,d:null,fens:[START],moves:[],ply:0,retry:-1,tok:0,feed:[],wrong:0,err:'',prog:0});
 const AN=Object.assign(mkState(START),{fens:[START],moves:[],ply:0,on:store.get('anOn',true),lines:[],score:null,tok:0,head:{},msg:''});
@@ -477,7 +667,7 @@ function tryMove(f,t){const st=cur(),ms=E.legal(st.pos).filter(m=>m.f===f&&m.t==
   $('#promo').hidden=false;$('#promoBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#promo').hidden=true;onUser(ms.find(m=>m.pr===+b.dataset.p))};renderBoard();return}
  onUser(ms[0])}
 $('#promo').addEventListener('click',e=>{if(e.target.id==='promo'){$('#promo').hidden=true;renderBoard()}});
-function onUser(m){({play:playUser,open:openUser,puz:puzUser,pr:prUser,arc:rvUser,ana:anUser})[mode](m)}
+function onUser(m){({play:playUser,open:openUser,puz:puzUser,pr:prUser,arc:rvUser,ana:anUser,end:endUser})[mode](m)}
 /* ---------- coach analysis ---------- */
 function hanging(P,s,own){const a=E.attackers(P,s,own^8);if(!a.length)return false;const d=E.attackers(P,s,own),v=PV[P.b[s]&7];if(!d.length)return true;return a.some(q=>(P.b[q]&7)!==6&&PV[P.b[q]&7]<v)}
 function feats(P0,m){const P=clone(P0),me=P.side,op=me^8,t=m.p&7,f=[],L=E.legal(P),S=E.san(P,m,L),home=me?0:7;
@@ -557,7 +747,7 @@ function undo(){const st=PLAY;if(!st.moves.length)return;st.gen++;let n=st.moves
 async function hint(){const st=PLAY;if(st.over||st.pos.side!==st.user||st.lock)return;const fen=E.toFen(st.pos);if(!st.ana||st.ana.fen!==fen)prepAna();const g=st.gen;
  $('#hintB').disabled=true;const L=await st.ana.p;$('#hintB').disabled=false;if(g!==st.gen||E.toFen(st.pos)!==fen)return;const m=byUci(st.pos,L[0].u);st.hint=[m.f,m.t];const f=feats(st.pos,m);
  st.feed.unshift({cls:'info',head:'Suggerimento: '+it(E.san(clone(st.pos),m)),lines:[f.length?cap(join(f))+'.':'È la mossa che mantiene la posizione migliore.'],ply:st.moves.length});renderAll()}
-function renderEval(){const st=cur();let w=null;if(mode==='play'&&st.coach)w=st.score;else if(mode==='ana'&&st.on)w=st.score;else if(mode==='arc'&&st.on&&st.ev&&st.retry===-1)w=evW(st.ply);const show=w!=null;$('#evb').hidden=!show;if(!show)return;const pct=50+50*Math.tanh(w/700);$('#evi').style.height=pct+'%';$('#evi').style.top=st.flip?'0':'auto';$('#evi').style.bottom=st.flip?'auto':'0';$('#evb').title='Valutazione: '+fmt(w,0)}
+function renderEval(){const st=cur();let w=null;if(mode==='play'&&st.coach)w=st.score;else if(mode==='ana'&&st.on)w=st.score;else if(mode==='end')w=st.score;else if(mode==='arc'&&st.on&&st.ev&&st.retry===-1)w=evW(st.ply);const show=w!=null;$('#evb').hidden=!show;if(!show)return;const pct=50+50*Math.tanh(w/700);$('#evi').style.height=pct+'%';$('#evi').style.top=st.flip?'0':'auto';$('#evi').style.bottom=st.flip?'auto':'0';$('#evb').title='Valutazione: '+fmt(w,0)}
 function renderStatus(){const st=PLAY,el=$('#status');el.className='status'+(st.over?' end':'');
  el.textContent=st.over||(st.lock&&st.pos.side!==st.user?'Il computer sta pensando…':st.lock?'L\'allenatore sta valutando la tua mossa…':(E.inCheck(st.pos)?'Sei sotto scacco! ':'')+'Tocca a te ('+(st.user?'Nero':'Bianco')+').')}
 function renderPlay(){const st=PLAY;renderStatus();
@@ -572,9 +762,13 @@ $('#lvl').onchange=e=>{PLAY.lvl=PLAY.lvlNow=+e.target.value;store.set('lvl',PLAY
 $('#coach').onchange=e=>{PLAY.coach=e.target.checked;store.set('coach',PLAY.coach);if(PLAY.coach&&PLAY.pos.side===PLAY.user&&!PLAY.over)prepAna();renderPlay()};
 $('#newG').onclick=newGame;$('#undo').onclick=undo;$('#hintB').onclick=hint;$('#flipB').onclick=()=>{cur().flip=!cur().flip;renderAll()};
 /* ---------- openings ---------- */
-function renderOpenList(){const g=s=>OPEN.map((o,i)=>[o,i]).filter(([o])=>o.side===s).map(([o,i])=>`<button class="item" data-i="${i}"><span class="meta"><b>${o.n}</b><span class="pill" style="margin-left:auto">${o.lv}</span></span><small>${o.d}</small></button>`).join('');
- $('#olist').innerHTML=`<div class="card"><h2>Impara le aperture</h2><p class="tip" style="margin:0">Scegli un'apertura: giochi tu le mosse della teoria e l'allenatore ti spiega il perché di ognuna. Se sbagli ti corregge.</p></div><div class="grp">Con il Bianco</div>${g(0)}<div class="grp">Con il Nero</div>${g(8)}`}
-$('#olist').onclick=e=>{const b=e.target.closest('.item');if(b)startOpen(+b.dataset.i)};
+function renderOpenList(){const side=store.get('opSide','all'),D=store.get('opDone',[]);
+ const g=sd=>OPEN.map((o,i)=>[o,i]).filter(([o])=>o.side===sd).map(([o,i])=>{const d=D.includes(o.n);return`<button class="item" data-i="${i}"><span class="meta"><b>${o.n}</b><span class="pill${d?' ok':''}" style="margin-left:auto">${d?'Completata':o.lv}</span></span><small>${o.d}</small></button>`}).join('');
+ const nW=OPEN.filter(o=>o.side===0).length,nB=OPEN.length-nW;
+ $('#olist').innerHTML=`<div class="card"><h2>Lezioni aperture</h2><p class="tip" style="margin:0 0 12px">${OPEN.length} aperture e varianti. Giochi tu le mosse della teoria e l'allenatore ti spiega il perché di ognuna. Completate: ${D.length} di ${OPEN.length}.</p>
+ <div class="seg" id="opSeg"><button data-v="all" aria-pressed="${side==='all'}">Tutte</button><button data-v="w" aria-pressed="${side==='w'}">Con il Bianco (${nW})</button><button data-v="b" aria-pressed="${side==='b'}">Con il Nero (${nB})</button></div></div>`+
+ (side!=='b'?`<div class="grp">Con il Bianco</div>${g(0)}`:'')+(side!=='w'?`<div class="grp">Con il Nero</div>${g(8)}`:'')}
+$('#olist').onclick=e=>{const sb=e.target.closest('#opSeg button');if(sb){store.set('opSide',sb.dataset.v);renderOpenList();return}const b=e.target.closest('.item');if(b)startOpen(+b.dataset.i)};
 function startOpen(i){const st=OP,o=OPEN[i];st.tok=(st.tok||0)+1;st.idx=i;st.i=0;st.wrong=0;st.done=false;st.pos=E.fromFen(START);st.user=o.side;st.flip=o.side===8;st.last=null;st.hint=null;st.bad=null;st.sel=-1;st.tg=[];
  st.feed=[{cls:'info',head:o.n,lines:[o.side?'Giochi con il Nero: aspetta la prima mossa del Bianco, poi trova la risposta giusta.':'Giochi con il Bianco: fai la prima mossa dell\'apertura.']}];renderAll();const tk=st.tok;if(o.side===8){st.lock=true;setTimeout(()=>tk===st.tok&&oppOpen(),600)}else st.lock=false}
 function sanOf(P,m){return E.san(P,m).replace(/[+#]/g,'')}
@@ -586,12 +780,12 @@ function openUser(m){const st=OP,o=OPEN[st.idx],[s,c]=o.l[st.i];st.hint=null;st.
   if(st.wrong>=2)st.hint=[exp.f];renderAll();return}
  const S=E.san(st.pos,m);E.make(st.pos,m);st.pos.u=[];st.last=[m.f,m.t];st.i++;st.wrong=0;st.feed.unshift({cls:'best',label:'Giusto',head:it(S),lines:[c]});st.lock=true;renderAll();
  if(st.i>=o.l.length){finishOpen();renderAll()}else{const tk=st.tok;setTimeout(()=>tk===st.tok&&oppOpen(),700)}}
-function finishOpen(){const st=OP;st.done=true;st.lock=false;st.feed.unshift({cls:'best',label:'Completata',head:'Hai completato la linea!',lines:['Ripetila un paio di volte per memorizzarla, oppure continua la partita da qui contro il computer.']})}
+function finishOpen(){const st=OP;st.done=true;st.lock=false;{const D=store.get('opDone',[]),n=OPEN[st.idx].n;if(!D.includes(n)){D.push(n);store.set('opDone',D)}}st.feed.unshift({cls:'best',label:'Completata',head:'Hai completato la linea!',lines:['Ripetila un paio di volte per memorizzarla, oppure continua la partita da qui contro il computer.']})}
 function renderOpen(){const st=OP,on=st.idx>=0;$('#olist').hidden=on;$('#oact').hidden=!on;if(!on)return;const o=OPEN[st.idx],tot=o.l.filter((_,i)=>(i%2===0)===(o.side===0)).length,done=o.l.slice(0,st.i).filter((_,i)=>(i%2===0)===(o.side===0)).length;
  $('#oname').textContent=o.n;$('#odesc').textContent=o.d;$('#oprog').style.width=(done/tot*100)+'%';$('#ostep').textContent=st.done?'Linea completata':`Tue mosse: ${done} di ${tot}`;
  $('#ofeed').innerHTML=st.feed.slice(0,6).map(f=>`<div class="fb c-${f.cls}"><div class="fh">${f.label?`<span class="badge">${f.label}</span>`:''}<b>${f.head}</b></div>${f.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
  $('#oplay').hidden=!st.done;$('#ohint').disabled=st.done}
-$('#oback').onclick=()=>{OP.tok=(OP.tok||0)+1;OP.idx=-1;OP.pos=E.fromFen(START);OP.last=null;OP.hint=null;renderAll()};
+$('#oback').onclick=()=>{OP.tok=(OP.tok||0)+1;OP.idx=-1;renderOpenList();OP.pos=E.fromFen(START);OP.last=null;OP.hint=null;renderAll()};
 $('#orst').onclick=()=>startOpen(OP.idx);
 $('#ohint').onclick=()=>{const st=OP,o=OPEN[st.idx];if(st.done||st.pos.side!==st.user)return;const s=o.l[st.i][0],m=E.legal(st.pos).find(x=>sanOf(st.pos,x)===s.replace(/[+#]/g,''));st.hint=[m.f,m.t];st.feed.unshift({cls:'info',head:'La mossa è '+it(s),lines:['Giocala sulla scacchiera.']});renderAll()};
 $('#oplay').onclick=()=>{const st=PLAY,fen=E.toFen(OP.pos);closeGame();st.gen++;st.pos=E.fromFen(fen);st.moves=[];st.fens=[fen];st.keys=[key(st.pos)];st.over=null;st.user=OPEN[OP.idx].side;st.flip=st.user===8;st.last=OP.last;st.hint=null;st.score=null;st.lvlNow=st.lvl;
@@ -857,17 +1051,134 @@ function renderPr(){const st=PR,S=st.stat;$('#prR').textContent=S.r;$('#prS').te
 function prUnder(){const st=PR;if(!st.on)return'<span>Scegli una modalità.</span>';return`<span>Giochi con il <b>${st.user?'Nero':'Bianco'}</b></span><span>${st.kind==='rated'?'Punteggio <b>'+st.stat.r+'</b>':''}</span>`}
 $('#revB').onclick=()=>{if(PLAY.gid)openReview(PLAY.gid)};
 
+
+const TILES=[['play','♚','Gioca col computer','Otto livelli, fino a Stockfish, con l\'allenatore che spiega ogni mossa.','#5a3a24','#9a6a42'],
+ ['open','♝','Lezioni aperture','Le aperture principali, mossa per mossa, con il perché di ognuna.','#1d5a45','#2f8a68'],
+ ['puz','♞','Lezioni tattica','Forchette, inchiodature, infilate, scoperte e matti spiegati con esercizi.','#7a2230','#b23a50'],
+ ['end','♟','Lezioni finali','Matti di base, opposizione, Lucena, Philidor: teoria e pratica contro Stockfish.','#7a4a0c','#c0802a'],
+ ['pr','♛','Puzzle','Migliaia di puzzle con il tuo punteggio, sfida a tempo e puzzle del giorno.','#23306e','#4157c0'],
+ ['arc','♜','Partite e revisione','Rivedi le tue partite: precisione, errori, momenti chiave da riprovare.','#1c4c5a','#2d7f93'],
+ ['ana','♔','Analisi','Scacchiera libera con Stockfish, linee migliori, PGN e FEN.','#2a2b30','#565963'],
+ ['rush','♘','Sfida a tempo','Tre minuti, puzzle sempre più difficili, tre errori al massimo.','#5b1f6e','#9440ad']];
+function renderHome(){const S=PR.stat,g=GAMES.get(),mine=g.filter(x=>x.user!==-1),acc=mine.filter(x=>x.acc).slice(0,5).map(x=>x.user===8?x.acc[1]:x.acc[0]).filter(v=>v!=null),avg=acc.length?Math.round(acc.reduce((a,b)=>a+b,0)/acc.length):null;
+ const fin=mine.filter(x=>x.res!=='*'),win=fin.filter(x=>x.res!=='1/2-1/2'&&(x.res==='1-0')===(x.user===0)).length,h=new Date().getHours(),hi=h<12?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera';
+ const live=PLAY.moves.length&&!PLAY.over;
+ const chip={end:`${ENDS.doneList.length} di ${ENDG.length} completate`,rush:'Record '+store.get('rushBest',0),play:'Livello '+PLAY.lvl,open:OPEN.length+' aperture',puz:`${PZ.solved.length} di ${PUZ.length} risolti`,pr:'Punteggio '+S.r,arc:g.length?g.length+(g.length===1?' partita salvata':' partite salvate'):'Nessuna partita ancora',ana:'Stockfish 18'};
+ $('#p-home').innerHTML=`<div class="hero"><div class="hcard"><span class="bgk" aria-hidden="true">♚︎</span><h2>${hi}, pronto a giocare?</h2><p>Gioca una partita, rivedi gli errori con Stockfish o allenati con un puzzle: ogni sezione ti spiega il perché delle mosse.</p>
+ <div class="btns"><button class="btn pri" data-go="play">Gioca ora</button><button class="btn" data-go="daily">Puzzle del giorno</button></div></div>
+ <div class="kpis"><div class="kpi"><small>Punteggio puzzle</small><b>${S.r}</b><span>${S.n} puzzle giocati</span></div><div class="kpi"><small>Partite finite</small><b>${fin.length}</b><span>${win} vinte</span></div>
+ <div class="kpi"><small>Precisione media</small><b>${avg!=null?avg+'%':'–'}</b><span>${avg!=null?'ultime partite riviste':'fai una revisione per vederla'}</span></div><div class="kpi"><small>Record sfida a tempo</small><b>${store.get('rushBest',0)}</b><span>serie migliore puzzle: ${S.best}</span></div></div></div>
+ ${live?`<div class="resume"><div><b>Hai una partita in corso</b><div class="tip">${Math.ceil(PLAY.moves.length/2)} mosse contro il livello ${PLAY.lvlNow||PLAY.lvl}</div></div><button class="btn pri" data-go="play">Riprendi</button></div>`:''}
+ <h2 class="sh">Sezioni</h2><div class="tiles">${TILES.map(([k,gl,t,d,a,b])=>`<button class="tile" data-go="${k}" style="--a:${a};--b:${b}"><b>${t}</b><small>${d}</small><span class="chip">${chip[k]}</span><span class="gl" aria-hidden="true" >${gl}︎</span></button>`).join('')}</div>`}
+$('#p-home').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=b.dataset.go;if(k==='daily'||k==='rush'){PR.kind=k;store.set('prKind',k);PR.on=false;PR.feed=[];setMode('pr');if(PR.list&&k==='daily')nextPz();return}setMode(k)};
+$('#logo').onclick=$('#bh').onclick=()=>setMode('home');
+/* ---------- endgames ---------- */
+const ENDG=[
+{g:'Matti di base',n:'Matto con donna e re',lv:'Principiante',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',goal:'mate',fail:300,
+ t:['Il matto più importante da sapere. La donna da sola spinge il re nemico verso il bordo, poi serve l\'aiuto del tuo re.',
+ 'Metodo: metti la donna a una mossa di cavallo dal re nemico e seguilo così, restringendo la sua "gabbia" a ogni mossa. Quando è sul bordo, fermati e porta il tuo re vicino.',
+ 'Attenzione allo stallo: quando il re nemico ha poche case, controlla sempre che abbia almeno una mossa legale prima di avvicinare il tuo re.']},
+{g:'Matti di base',n:'Matto con due torri',lv:'Principiante',fen:'8/8/3k4/8/8/8/8/R3K2R w - - 0 1',goal:'mate',fail:300,
+ t:['Il "matto a scala": le due torri si alternano su traverse vicine e spingono il re verso il bordo, una traversa alla volta.',
+ 'Una torre taglia il re, l\'altra dà scacco sulla traversa successiva. Se il re si avvicina a una torre, spostala lontano sull\'altro lato della scacchiera.',
+ 'Non serve il tuo re: bastano le torri.']},
+{g:'Matti di base',n:'Matto con la torre',lv:'Intermedio',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',goal:'mate',fail:300,
+ t:['Con una sola torre serve il re. La torre taglia il re nemico in un rettangolo che diventa sempre più piccolo.',
+ 'Porta il tuo re di fronte a quello nemico (opposizione): a quel punto lo scacco di torre lo spinge indietro di una traversa.',
+ 'Quando non c\'è opposizione, fai una mossa d\'attesa con la torre restando sulla stessa linea. Il matto arriva sul bordo con i re uno di fronte all\'altro.']},
+{g:'Matti di base',n:'Matto con i due alfieri',lv:'Avanzato',fen:'8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1',goal:'mate',fail:300,
+ t:['I due alfieri affiancati formano un muro diagonale che il re non può attraversare.',
+ 'Usa alfieri e re insieme per spingere il re nemico verso un angolo qualsiasi: il matto si dà solo nell\'angolo.',
+ 'Attenzione: gli alfieri possono essere attaccati dal re, tienili protetti o lontani. Ricorda lo stallo.']},
+{g:'Matti di base',n:'Matto con alfiere e cavallo',lv:'Esperto',fen:'8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1',goal:'mate',fail:null,
+ t:['Il matto di base più difficile: si può dare solo nell\'angolo del colore dell\'alfiere, in al massimo 33 mosse.',
+ 'Prima spingi il re al bordo con re, alfiere e cavallo. Se va nell\'angolo sbagliato, lo trasferisci lungo il bordo con la manovra a "W" del cavallo.',
+ 'Ci vuole pazienza: se non ci riesci entro 50 mosse senza catture la partita è patta.']},
+{g:'Finali di pedoni',n:'La regola del quadrato',lv:'Principiante',fen:'7k/8/8/8/P7/8/8/6K1 w - - 0 1',goal:'promote',fail:150,
+ t:['Per sapere se il re raggiunge un pedone che corre a promozione, immagina un quadrato con un lato dal pedone alla casa di promozione.',
+ 'Se il re nemico può entrare nel quadrato con la sua mossa, prende il pedone. Se è fuori, il pedone promuove da solo.',
+ 'Qui il re nero è fuori dal quadrato: spingi il pedone senza perdere tempo.']},
+{g:'Finali di pedoni',n:'Re e pedone: l\'opposizione',lv:'Intermedio',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',goal:'promote',fail:150,
+ t:['L\'opposizione: due re uno di fronte all\'altro con una casa in mezzo. Chi NON deve muovere ha l\'opposizione e costringe l\'altro a cedere.',
+ 'Con il re sulla sesta traversa davanti al pedone vinci sempre: il re accompagna il pedone e impedisce al re nemico di mettersi davanti.',
+ 'Muovi il re di lato per guadagnare le case davanti al pedone, poi spingi.']},
+{g:'Finali di pedoni',n:'Re e pedone: difendere la patta',lv:'Intermedio',fen:'4k3/8/8/4P3/4K3/8/8/8 b - - 0 1',goal:'draw',fail:-400,
+ t:['Giochi con il Nero. Il segreto della difesa è mettere il re davanti al pedone e prendere l\'opposizione quando il re bianco si avvicina.',
+ 'Ritirati sempre dritto verso la casa di promozione, non di lato. Quando il re bianco arriva sulla sesta, tu devi essere davanti a lui.',
+ 'Se il Bianco spinge il pedone sulla settima con scacco, mettiti davanti: finisce in stallo o il pedone cade.']},
+{g:'Finali di pedoni',n:'Il pedone di torre',lv:'Principiante',fen:'7k/8/6K1/7P/8/8/8/8 b - - 0 1',goal:'draw',fail:-400,
+ t:['Giochi con il Nero. Il pedone di torre è speciale: se il re difensore arriva nell\'angolo davanti al pedone, la partita è patta.',
+ 'Il re bianco non può cacciarti dall\'angolo senza darti stallo. Resta tra h8 e g8 (o h7) e lascia che il Bianco provi.']},
+{g:'Finali di torre',n:'Posizione di Lucena',lv:'Avanzato',fen:'1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1',goal:'promote',fail:200,
+ t:['La posizione vincente più importante dei finali di torre: il tuo pedone è in settima e il re è sulla casa di promozione.',
+ 'Prima taglia il re nemico con la torre sulla colonna. Poi porta la torre sulla quarta traversa: è la "costruzione del ponte".',
+ 'Il tuo re esce dall\'angolo, e quando la torre nemica dà scacchi la tua torre si mette in mezzo e para lo scacco.']},
+{g:'Finali di torre',n:'Difesa di Philidor',lv:'Avanzato',fen:'4k3/7R/8/3KP3/8/8/8/1r6 b - - 0 1',goal:'draw',fail:-400,
+ t:['Giochi con il Nero. La difesa più importante: con il re davanti al pedone, metti la torre sulla tua terza traversa (qui la sesta, b6).',
+ 'Così il re bianco non può avanzare. Quando il Bianco spinge il pedone in sesta, la tua torre va in fondo e dà scacchi da dietro: il re bianco non trova riparo.']},
+{g:'Finali di torre',n:'Torre contro pedone',lv:'Intermedio',fen:'8/8/8/8/8/8/2k2p2/6RK w - - 0 1',goal:'win',fail:300,
+ t:['La torre di solito vince contro un pedone, se il tuo re arriva in tempo.',
+ 'Tieni la torre dietro al pedone o sulla casa di promozione, e porta il re verso il pedone. Cattura il pedone, poi completa il matto con la torre.']},
+{g:'Donna contro pedone',n:'Donna contro pedone in settima',lv:'Intermedio',fen:'8/8/8/8/8/1K6/Q5p1/6k1 w - - 0 1',goal:'win',fail:300,
+ t:['Un pedone in settima sostenuto dal re è pericoloso, ma la donna vince contro un pedone di cavallo o centrale.',
+ 'Metodo: con scacchi e inchiodature costringi il re nemico a mettersi davanti al pedone. Ogni volta guadagni un tempo per avvicinare il tuo re.',
+ 'Ripeti finché il tuo re è abbastanza vicino da prendere il pedone. Attenzione: con i pedoni di torre o di alfiere spesso è patta per stallo.']},
+{g:'Casi speciali di patta',n:'L\'alfiere sbagliato',lv:'Intermedio',fen:'7k/8/8/6KP/8/8/8/5B2 b - - 0 1',goal:'draw',fail:-400,
+ t:['Giochi con il Nero. Alfiere e pedone di torre non vincono se l\'alfiere non controlla la casa di promozione (qui h8 è scura, l\'alfiere è chiaro).',
+ 'Resta con il re nell\'angolo h8 o vicino: il Bianco non può cacciarti senza darti stallo.']}];
+const ENDS=Object.assign(mkState(START),{idx:-1,feed:[],done:false,tok:0,plies:0,ok:0,doneList:store.get('endDone',[])});
+function renderEndList(){const D=ENDS.doneList;let h=`<div class="card"><h2>Lezioni sui finali</h2><p class="tip" style="margin:0">Leggi la spiegazione, poi gioca la posizione contro Stockfish. Ti dico se stai vincendo, se hai lasciato sfuggire la vittoria e qual era la mossa giusta. Completate: ${D.length} di ${ENDG.length}.</p></div>`,g='';
+ ENDG.forEach((e,i)=>{if(e.g!==g){g=e.g;h+=`<div class="grp">${g}</div>`}const d=D.includes(e.n);h+=`<button class="item" data-i="${i}"><span class="meta"><b>${e.n}</b><span class="pill${d?' ok':''}" style="margin-left:auto">${d?'Completata':e.lv}</span></span><small>${e.goal==='draw'?'Obiettivo: pattare con il Nero':e.goal==='promote'?'Obiettivo: promuovere il pedone':e.goal==='win'?'Obiettivo: vincere':'Obiettivo: dare scacco matto'}</small></button>`});
+ $('#elist').innerHTML=h}
+$('#elist').onclick=e=>{const b=e.target.closest('.item');if(b)startEnd(+b.dataset.i)};
+const goalTxt=e=>e.goal==='draw'?'Ottieni la patta: resisti 15 mosse senza perdere, oppure arriva allo stallo o a materiale insufficiente.':e.goal==='promote'?'Promuovi il pedone tenendo la nuova donna.':e.goal==='win'?'Cattura il pedone nemico mantenendo la posizione vincente.':'Dai scacco matto.';
+function startEnd(i){const st=ENDS,e=ENDG[i];st.tok++;st.idx=i;st.done=false;st.pos=E.fromFen(e.fen);st.user=st.pos.side;st.flip=st.user===8;st.last=null;st.hint=null;st.bad=null;st.sel=-1;st.tg=[];st.arrows=[];st.lock=false;st.plies=0;st.ok=0;st.keys=[key(st.pos)];st.score=null;
+ st.feed=[{cls:'info',head:'Obiettivo',lines:[goalTxt(e)]}];renderAll()}
+async function evalUser(fen,side,tok){if(!SF.ready)return null;const r=await SF.go(fen,{time:450});if(tok!==ENDS.tok||!r||!r.lines.length)return null;const s=r.lines[0].s;return E.fromFen(fen).side===side?s:-s}
+function endState(){const st=ENDS,P=st.pos,L=E.legal(P);if(!L.length)return E.inCheck(P)?(P.side===st.user?'lost':'mate'):'draw';if(P.half>=100)return'draw';const k=key(P);if(st.keys.filter(x=>x===k).length>=3)return'draw';
+ const pc=P.b.filter(p=>p&&(p&7)!==6);if(!pc.length||(pc.length===1&&[2,3].includes(pc[0]&7)))return'draw';return null}
+function endFinish(ok,head,lines){const st=ENDS,e=ENDG[st.idx];st.done=true;st.lock=false;if(ok&&!st.doneList.includes(e.n)){st.doneList.push(e.n);store.set('endDone',st.doneList)}
+ st.feed.unshift({cls:ok?'best':'blun',label:ok?'Completata':'Da rifare',head,lines});renderAll()}
+async function endUser(m){const st=ENDS,e=ENDG[st.idx],tok=st.tok,pre=clone(st.pos),S=E.san(st.pos,m),me=st.user;st.hint=null;st.bad=null;st.arrows=[];
+ E.make(st.pos,m);st.pos.u=[];st.last=[m.f,m.t];st.keys.push(key(st.pos));st.plies++;st.lock=true;renderAll();
+ let es=endState();if(es==='mate')return endFinish(e.goal!=='draw','Scacco matto!',[e.goal==='mate'?'Hai completato la lezione.':'Hai vinto la partita.']);
+ if(es==='draw')return endFinish(e.goal==='draw',e.goal==='draw'?'Patta raggiunta!':'La partita è patta.',[e.goal==='draw'?'Hai difeso bene.':'Stallo o patta: attento a lasciare almeno una mossa al re nemico e a non perdere materiale.']);
+ const v=await evalUser(E.toFen(st.pos),me,tok);if(tok!==st.tok)return;st.score=v==null?null:(me?-v:v);
+ let line=null;
+ if(v!=null&&e.fail!=null&&((e.goal!=='draw'&&v<e.fail)||(e.goal==='draw'&&v<e.fail))){const r=await SF.go(E.toFen(pre),{time:450});if(tok!==st.tok)return;const b=r&&byUci(pre,r.best);
+  const lines=[e.goal==='draw'?'Dopo questa mossa il Bianco vince.':'Dopo questa mossa la vittoria è sfumata.'];if(b){lines.push(`Era meglio ${it(E.san(clone(pre),b))}.`);st.arrows=[[b.f,b.t,'#138a6e']]}st.lock=false;return endFinish(false,it(S)+' è un errore',lines)}
+ if(e.goal==='promote'&&m.pr&&v!=null&&v>=500)return endFinish(true,'Pedone promosso!',['La nuova donna è al sicuro: la vittoria è ormai certa.']);
+ if(e.goal==='win'){const op=st.pos.b.filter(p=>p&&(p&8)!==me&&(p&7)!==6);if(!op.length&&(v==null||v>=500))return endFinish(true,'Pedone catturato!',['Ora il matto con la tua torre o donna è una formalità.'])}
+ if(v!=null){const mt=Math.abs(v)>MATE-500?Math.ceil((MATE-Math.abs(v))/2):0;line=mt&&v>0?`Matto in ${mt} con il gioco migliore.`:e.goal==='draw'?'La posizione resta patta.':'Stai mantenendo la vittoria.'}
+ st.feed.unshift({cls:'good',head:it(S),lines:[line||'Mossa giocata.'],compact:true});if(st.feed.length>12)st.feed.length=12;renderAll();
+ if(e.goal==='draw'&&st.plies>=15)return endFinish(true,'Hai resistito 15 mosse!',['La difesa funziona: con questa tecnica la posizione è patta.']);
+ let u;if(SF.ready){const r=await SF.go(E.toFen(st.pos),{time:500});u=r&&r.best}else{const q=await ask({cmd:'best',fen:E.toFen(st.pos),depth:10,time:1200});u=q&&q.u}
+ if(tok!==st.tok)return;const om=u&&byUci(st.pos,u);if(!om){st.lock=false;renderAll();return}await sleep(250);if(tok!==st.tok)return;const os=E.san(st.pos,om);E.make(st.pos,om);st.pos.u=[];st.last=[om.f,om.t];st.keys.push(key(st.pos));st.lock=false;
+ st.feed.unshift({cls:'opp',head:'Risposta: '+it(os),lines:[]});es=endState();
+ if(es==='lost')return endFinish(false,'Scacco matto',['Hai subito matto. Riprova.']);if(es==='draw')return endFinish(e.goal==='draw',e.goal==='draw'?'Patta raggiunta!':'La partita è patta.',[e.goal==='draw'?'Hai difeso bene.':'Hai perso il materiale o la vittoria. Riprova.']);
+ if(e.goal==='promote'){const myP=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===1),myQ=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===5);if(!myP&&!myQ)return endFinish(false,'Il pedone è caduto',['Riprova seguendo la spiegazione.'])}
+ renderAll()}
+function renderEnd(){const st=ENDS,on=st.idx>=0;$('#elist').hidden=on;$('#eact').hidden=!on;if(!on){renderEndList();return}const e=ENDG[st.idx];
+ $('#ename').textContent=e.n;$('#egoal').textContent=goalTxt(e);$('#etheory').innerHTML=e.t.map(x=>`<p>${x}</p>`).join('');
+ $('#efeed').innerHTML=st.feed.slice(0,6).map(f=>`<div class="fb c-${f.cls}"><div class="fh">${f.label?`<span class="badge">${f.label}</span>`:''}<b>${f.head}</b></div>${f.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
+ $('#ehint').disabled=st.done||st.lock}
+$('#eback').onclick=()=>{ENDS.tok++;ENDS.idx=-1;ENDS.pos=E.fromFen(START);ENDS.last=null;ENDS.arrows=[];ENDS.hint=null;renderAll()};
+$('#erst').onclick=()=>startEnd(ENDS.idx);
+$('#ehint').onclick=async()=>{const st=ENDS,tok=st.tok;if(st.done||st.lock)return;if(!SF.ready){st.feed.unshift({cls:'info',head:'Suggerimento non disponibile',lines:['Stockfish non è ancora pronto.']});renderAll();return}
+ $('#ehint').disabled=true;const r=await SF.go(E.toFen(st.pos),{time:700});if(tok!==st.tok)return;const b=r&&byUci(st.pos,r.best);if(!b)return;st.arrows=[[b.f,b.t,'#138a6e']];
+ st.feed.unshift({cls:'info',head:'Suggerimento: '+it(E.san(clone(st.pos),b)),lines:['È la mossa più forte secondo Stockfish.']});renderAll()};
+function endUnder(){const st=ENDS;if(st.idx<0)return'<span>Scegli un finale dalla lista.</span>';return`<span>Giochi con il <b>${st.user?'Nero':'Bianco'}</b> · mosse ${Math.ceil(st.plies)}</span><span>${st.score!=null?'Valutazione <b>'+fmt(st.score,0)+'</b>':''}</span>`}
 /* ---------- shell ---------- */
-const MODES=['play','pr','arc','ana','open','puz'];
-function setMode(m){const was=mode;mode=m;for(const k of MODES){$('#t-'+k).setAttribute('aria-selected',k===m);$('#p-'+k).hidden=k!==m}if(was==='ana'&&m!=='ana')SF.stop('ana');if(m==='ana')anEval();if(m==='pr')loadPuz();renderAll()}
+const MODES=['home','play','pr','arc','ana','open','puz','end'];
+function setMode(m){const was=mode;mode=m;for(const k of MODES){$('#t-'+k).setAttribute('aria-selected',k===m);$('#p-'+k).hidden=k!==m}$('#mainw').hidden=m==='home';if(was==='ana'&&m!=='ana')SF.stop('ana');if(m==='ana')anEval();if(m==='pr')loadPuz();renderAll()}
 for(const k of MODES)$('#t-'+k).onclick=()=>setMode(k);
 function renderUnder(){const el=$('#under');if(mode==='play'){const st=PLAY;el.innerHTML=`<span>Livello <b>${st.lvlNow||st.lvl}</b> · Allenatore <b>${st.coach?'acceso':'spento'}</b></span><span>${st.coach&&st.score!=null?'Valutazione <b>'+fmt(st.score,0)+'</b> (positivo = meglio il Bianco)':''}</span>`}
  else if(mode==='open')el.innerHTML=OP.idx<0?'<span>Scegli un\'apertura dalla lista.</span>':`<span>Giochi con il <b>${OP.user?'Nero':'Bianco'}</b></span>`;
-else if(mode==='pr')el.innerHTML=prUnder();else if(mode==='arc')el.innerHTML=rvUnder();else if(mode==='ana')el.innerHTML=`<span>Muove il <b>${AN.pos.side?'Nero':'Bianco'}</b>${AN.on&&AN.depth?' · profondità '+AN.depth:''}</span><span>${AN.on&&AN.score!=null?'Valutazione <b>'+fmt(AN.score,0)+'</b>':''}</span>`;
+else if(mode==='pr')el.innerHTML=prUnder();else if(mode==='end')el.innerHTML=endUnder();else if(mode==='arc')el.innerHTML=rvUnder();else if(mode==='ana')el.innerHTML=`<span>Muove il <b>${AN.pos.side?'Nero':'Bianco'}</b>${AN.on&&AN.depth?' · profondità '+AN.depth:''}</span><span>${AN.on&&AN.score!=null?'Valutazione <b>'+fmt(AN.score,0)+'</b>':''}</span>`;
  else el.innerHTML=PZ.idx<0?'<span>Scegli un esercizio dalla lista.</span>':`<span>Esercizio <b>${PZ.idx+1}</b> di ${PUZ.length} · muove il <b>${PZ.user?'Nero':'Bianco'}</b></span>`}
-function renderAll(){renderBoard();renderUnder();({play:renderPlay,open:renderOpen,puz:renderPuz,pr:renderPr,arc:renderArc,ana:renderAna})[mode]();if(mode!=='play')renderEval()}
-renderOpenList();SF.init();newGame();
-if(/[?&]debug/.test(location.search))window.__kg={PR,PLAY,RVS,AN,SF,E};
+function renderAll(){if(mode==='home'){renderHome();return}renderBoard();renderUnder();({play:renderPlay,open:renderOpen,puz:renderPuz,pr:renderPr,arc:renderArc,ana:renderAna,end:renderEnd})[mode]();if(mode!=='play')renderEval()}
+renderOpenList();SF.init();newGame();setMode('home');
+if(/[?&]debug/.test(location.search))window.__kg={PR,PLAY,RVS,AN,SF,E,ENDS,ENDG};
 }
 </script>
 </body>
