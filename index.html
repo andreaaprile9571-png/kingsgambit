@@ -117,6 +117,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .dt{width:9px;height:9px;border-radius:50%;background:var(--c,transparent);flex:none}
 .cnt{width:100%;border-collapse:collapse;font-size:14px}.cnt td{padding:3px 4px}.cnt td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;width:3.5em}
 .nav4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.nav4 .btn{padding:0;font-size:18px}
+.nav4.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dmv{display:flex;flex-wrap:wrap;gap:4px 2px;font-size:14px;line-height:1.5}.dmv button{border:0;background:none;padding:2px 6px;border-radius:6px;cursor:pointer;font:inherit;color:inherit}.dmv button[aria-current=true]{background:var(--acc);color:var(--accI)}.dmv i{font-style:normal;color:var(--mut);padding-left:4px}
 textarea,input[type=text]{width:100%;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;background:var(--pan);color:var(--ink);padding:10px}
 textarea{min-height:110px;resize:vertical}
 .lines{display:grid;gap:6px;font-size:15px}.lines div{display:flex;gap:10px;align-items:baseline}.lines b{font-variant-numeric:tabular-nums;min-width:3.6em}
@@ -256,10 +258,19 @@ nav button[aria-selected=true]{background:linear-gradient(180deg,#f3e3c7,#e2c79d
    <div id="elist" class="list"></div>
    <div id="eact" hidden class="pan">
     <div class="card"><button class="btn" id="eback">← Tutti i finali</button>
-     <h2 id="ename" style="margin-top:12px"></h2><p id="egoal" class="tip" style="margin:0 0 8px"></p>
-     <details open><summary>Come si fa</summary><div id="etheory" style="font-size:15px"></div></details></div>
-    <div id="efeed" class="feed"></div>
-    <div class="btns"><button class="btn" id="ehint">Suggerimento</button><button class="btn pri" id="erst">Ricomincia</button></div>
+     <h2 id="ename" style="margin-top:12px"></h2><p id="egoal" class="tip" style="margin:0"></p></div>
+    <div class="seg" id="eseg"><button data-v="demo" style="flex:1">Guarda la dimostrazione</button><button data-v="play" style="flex:1">Gioca tu</button></div>
+    <div id="edemo" class="pan">
+     <div id="ecur" class="feed" aria-live="polite"></div>
+     <div class="nav4 n5"><button class="btn" id="edF" aria-label="Inizio">⏮</button><button class="btn" id="edP" aria-label="Mossa precedente">◀</button><button class="btn" id="edA" aria-label="Riproduci automaticamente">▶︎ Auto</button><button class="btn" id="edN" aria-label="Mossa successiva">▶</button><button class="btn" id="edL" aria-label="Fine">⏭</button></div>
+     <details class="card" open><summary>Mosse della dimostrazione</summary><div id="edml" class="dmv" style="margin-top:8px"></div></details>
+     <div class="btns"><button class="btn pri" id="etry">Ora prova tu</button></div>
+    </div>
+    <div id="eplay" class="pan">
+     <div id="efeed" class="feed"></div>
+     <div class="btns"><button class="btn" id="ehint">Suggerimento</button><button class="btn pri" id="erst">Ricomincia</button><button class="btn" id="edemoB">Rivedi la dimostrazione</button></div>
+    </div>
+    <details class="card" open><summary>Come si fa</summary><div id="etheory" style="font-size:15px"></div></details>
    </div>
   </div>
   <div id="p-open" class="pan" hidden>
@@ -992,7 +1003,7 @@ $('#anPlay').onclick=()=>{const fen=AN.fens[AN.ply],P=E.fromFen(fen);if(!E.legal
  const st=PLAY;closeGame();st.gen++;st.pos=E.fromFen(fen);st.moves=[];st.fens=[fen];st.keys=[key(st.pos)];st.over=null;st.user=P.side;st.flip=st.user===8;st.last=null;st.hint=null;st.score=null;st.lvlNow=st.lvl;
  st.feed=[{cls:'info',head:'Partita dalla posizione di analisi',lines:[`Giochi con il ${st.user?'Nero':'Bianco'} contro il livello ${st.lvl}.`],ply:-1}];st.lock=false;setMode('play');afterTurn()};
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!d)return;
- if(mode==='ana'){anGo(AN.ply+d);e.preventDefault()}else if(mode==='arc'&&RVS.on&&RVS.retry<0){rvGo(RVS.ply+d);e.preventDefault()}});
+ if(mode==='ana'){anGo(AN.ply+d);e.preventDefault()}else if(mode==='arc'&&RVS.on&&RVS.retry<0){rvGo(RVS.ply+d);e.preventDefault()}else if(mode==='end'&&ENDS.demo&&ENDS.dm){demoStop();demoGo(ENDS.dm.i+d);e.preventDefault()}});
 /* ---------- rated puzzles ---------- */
 const TH_IT={mate:'Scacco matto',mateIn1:'Matto in 1',mateIn2:'Matto in 2',mateIn3:'Matto in 3',mateIn4:'Matto in 4',mateIn5:'Matto lungo',fork:'Forchetta',pin:'Inchiodatura',skewer:'Infilata',discoveredAttack:'Attacco di scoperta',discoveredCheck:'Scacco di scoperta',doubleCheck:'Scacco doppio',sacrifice:'Sacrificio',hangingPiece:'Pezzo indifeso',trappedPiece:'Pezzo intrappolato',backRankMate:'Matto sulla traversa',smotheredMate:'Matto affogato',deflection:'Deviazione',attraction:'Attrazione',clearance:'Sgombero',interference:'Interferenza',intermezzo:'Mossa intermedia',xRayAttack:'Attacco ai raggi X',capturingDefender:'Eliminazione del difensore',promotion:'Promozione',underPromotion:'Sottopromozione',advancedPawn:'Pedone avanzato',kingsideAttack:'Attacco sul lato di re',queensideAttack:'Attacco sul lato di donna',exposedKing:'Re esposto',defensiveMove:'Mossa difensiva',quietMove:'Mossa tranquilla',zugzwang:'Zugzwang',equality:'Pareggiare',advantage:'Vantaggio',crushing:'Vantaggio decisivo',opening:'Apertura',middlegame:'Mediogioco',endgame:'Finale',rookEndgame:'Finale di torri',pawnEndgame:'Finale di pedoni',bishopEndgame:'Finale di alfieri',knightEndgame:'Finale di cavalli',queenEndgame:'Finale di donne',queenRookEndgame:'Finale di donna e torre',oneMove:'Una mossa',short:'Breve',long:'Lungo',veryLong:'Molto lungo',enPassant:'Presa al varco',castling:'Arrocco',master:'Partita di maestri',masterVsMaster:'Tra maestri',superGM:'Tra campioni',arabianMate:'Matto arabo',anastasiaMate:'Matto di Anastasia',bodenMate:'Matto di Boden',dovetailMate:'Matto a coda di rondine',hookMate:'Matto a uncino',doubleBishopMate:'Matto dei due alfieri',killBoxMate:'Matto a scatola',vukovicMate:'Matto di Vuković',balestraMate:'Matto della balestra',blindSwineMate:'Matto dei maiali ciechi',cornerMate:'Matto nell\'angolo',morphysMate:'Matto di Morphy',operaMate:'Matto dell\'opera',pillsburysMate:'Matto di Pillsbury',triangleMate:'Matto a triangolo',epauletteMate:'Matto a spalline'};
 const TH_PICK=['mateIn1','mateIn2','mateIn3','fork','pin','skewer','discoveredAttack','sacrifice','hangingPiece','backRankMate','deflection','attraction','promotion','defensiveMove','quietMove','opening','middlegame','endgame'];
@@ -1126,11 +1137,254 @@ const ENDG=[
 {g:'Casi speciali di patta',n:'L\'alfiere sbagliato',lv:'Intermedio',fen:'7k/8/8/6KP/8/8/8/5B2 b - - 0 1',goal:'draw',fail:-400,
  t:['Giochi con il Nero. Alfiere e pedone di torre non vincono se l\'alfiere non controlla la casa di promozione (qui h8 è scura, l\'alfiere è chiaro).',
  'Resta con il re nell\'angolo h8 o vicino: il Bianco non può cacciarti senza darti stallo.']}];
-const ENDS=Object.assign(mkState(START),{idx:-1,feed:[],done:false,tok:0,plies:0,ok:0,doneList:store.get('endDone',[])});
-function renderEndList(){const D=ENDS.doneList;let h=`<div class="card"><h2>Lezioni sui finali</h2><p class="tip" style="margin:0">Leggi la spiegazione, poi gioca la posizione contro Stockfish. Ti dico se stai vincendo, se hai lasciato sfuggire la vittoria e qual era la mossa giusta. Completate: ${D.length} di ${ENDG.length}.</p></div>`,g='';
+/* ---------- endgame demos ---------- */
+const DEMO={
+'Matto con donna e re':{i:'Il Bianco spinge il re nero in un angolo con la donna, sempre a un salto di cavallo da lui, poi porta il re per il matto.',m:[
+['Qd3','La donna si mette a un salto di cavallo dal re nero (d3 rispetto a e5): il re non può avvicinarsi né scavalcarla.'],
+['Ke6','Il re nero cerca spazio verso l\'alto.'],
+['Qd4','La donna lo segue restando a un salto di cavallo: la sua gabbia si restringe.'],
+['Kf5','Il re prova a scappare verso il lato del re.'],
+['Qe3','Ancora a un salto di cavallo: la donna chiude la colonna e, il re nero resta sulle colonne f, g, h.'],
+['Kg4','Il re nero si avvicina al bordo da solo.'],
+['Qf2','La donna chiude la colonna f: il re nero resta sulle colonne g e h.'],
+['Kh3','Il re nero è arrivato sulla colonna h, il bordo.'],
+['Qg1','Ora il re nero è imprigionato sulla colonna h. Basta con la donna: è il momento di portare il re.'],
+['Kh4','Unica mossa legale: le altre case sono controllate dalla donna.'],
+['Kf2','Il re bianco si avvicina. Controlla sempre che il Nero abbia una mossa legale: niente stallo.'],
+['Kh5','Il re nero va su e giù lungo il bordo.'],
+['Kf3','Il re bianco continua ad avvicinarsi.'],
+['Kh6',''],
+['Kf4',''],['Kh7',''],
+['Kf5','Il re bianco segue quello nero dalla colonna f.'],
+['Kh8','Il re nero si rifugia nell\'angolo.'],
+['Kf6','Il re bianco arriva a f6: ora protegge la casa g7.'],
+['Kh7','Unica mossa: g8 e g7 sono controllate.'],
+['Qg7#','Scacco matto: la donna in g7 è protetta dal re e copre tutte le case di fuga.']]},
+'Matto con due torri':{i:'Le torri si alternano: una taglia la traversa, l\'altra dà scacco su quella dopo. Il re bianco non serve.',m:[
+['Rh5','La torre in h5 taglia il re nero: non può più scendere sotto la sesta traversa.'],
+['Kc6','Il re nero si sposta verso l\'ala di donna.'],
+['Ra6+','Scacco sulla sesta: il re deve salire alla settima. È il primo gradino della scala.'],
+['Kb7','Il re attacca la torre in a6.'],
+['Rg6','La torre attaccata si sposta lontano sull\'altra ala, restando sulla sesta: tiene sempre il re tagliato.'],
+['Kc8','Il re nero resta chiuso tra settima e ottava traversa.'],
+['Rh7','L\'altra torre sale in settima: il re nero è chiuso sull\'ultima traversa.'],
+['Kd8','Il re non ha più dove scappare.'],
+['Rg8#','Scacco matto: la torre in h7 copre la settima, quella in g8 l\'ottava.']]},
+'Matto con la torre':{i:'La torre taglia, il re bianco si mette di fronte a quello nero (opposizione) e lo scacco lo spinge indietro, traversa dopo traversa.',m:[
+['Ra4','La torre taglia la quarta traversa: il re nero resta nella metà alta.'],
+['Kd5','Il re nero sta vicino al centro.'],
+['Kd2','Il re bianco sale ad aiutare la torre.'],
+['Kc5',''],
+['Kc3','Il re bianco segue quello nero.'],
+['Kb5','Il re nero attacca la torre.'],
+['Rh4','La torre si allontana sull\'altra ala ma resta sulla quarta traversa.'],
+['Kc5','Il re nero torna di fronte al re bianco: i re sono in opposizione e tocca al Bianco.'],
+['Rh5+','Con i re in opposizione lo scacco spinge il re nero indietro di una traversa.'],
+['Kd6','Il re nero ora è chiuso nelle ultime tre traverse.'],
+['Kd4','Il re bianco sale e segue quello nero.'],
+['Ke6',''],['Ke4',''],['Kf6',''],
+['Kf4','Il re bianco segue sempre quello nero. Se il Nero restasse di fronte con il Bianco al tratto, basterebbe una mossa d\'attesa della torre lungo la traversa.'],
+['Kg6','Il re nero attacca la torre in h5.'],
+['Ra5','La torre scappa dall\'altra parte restando sulla quinta traversa.'],
+['Kf6','Di nuovo i re sono in opposizione con il Bianco al tratto.'],
+['Ra6+','Scacco: il re nero scende in settima.'],
+['Ke7',''],['Ke5',''],['Kd7',''],['Kd5',''],['Kc7',''],
+['Kc5','Il re bianco accompagna quello nero lungo la quinta.'],
+['Kb7','Il re nero attacca la torre in a6.'],
+['Rh6','La torre si sposta lontano, sempre sulla sesta.'],
+['Kc7','Opposizione con il Bianco al tratto.'],
+['Rh7+','Scacco: il re nero va sull\'ottava traversa, il bordo.'],
+['Kd8',''],
+['Kd6','Il re bianco si mette di fronte. Ora basta trovare il momento dell\'opposizione sul bordo.'],
+['Ke8',''],['Ke6',''],['Kf8',''],['Kf6',''],
+['Kg8','Il re nero attacca la torre in h7.'],
+['Ra7','La torre si sposta sull\'altra ala, restando in settima.'],
+['Kh8','Il re nero va nell\'angolo.'],
+['Kg6','Il re bianco toglie g7 e h7.'],
+['Kg8','Re di fronte al re.'],
+['Ra8#','Scacco matto sull\'ottava traversa: i re sono in opposizione e la torre chiude il bordo.']]},
+'Matto con i due alfieri':{i:'I due alfieri lavorano affiancati come un muro diagonale. Insieme al re spingono il re nero in un angolo qualsiasi.',m:[
+['Kf2','Prima si porta il re al centro: senza il re gli alfieri non bastano.'],
+['Ke4',''],
+['Bb2','L\'alfiere scuro si mette sulla grande diagonale e toglie case al re nero.'],
+['Kd5',''],['Ke3',''],['Kc5',''],
+['Bc3','Gli alfieri e il re formano una rete: il re nero perde spazio.'],
+['Kd5',''],
+['Be2','Anche il secondo alfiere entra in gioco.'],
+['Ke6',''],
+['Ke4','Il re bianco prende posizione davanti a quello nero.'],
+['Kd6',''],
+['Bf1','Mossa d\'attesa: l\'alfiere resta sulla sua diagonale, il Nero deve cedere terreno.'],
+['Kd7',''],['Ke5',''],['Kc7',''],
+['Ke6','Il re bianco spinge quello nero verso il lato della donna.'],
+['Kc6',''],
+['Bb4','L\'alfiere scuro toglie c5 e d6: il re nero è spinto verso l\'angolo a8.'],
+['Kc7',''],['Kd5',''],['Kb6',''],['Kd6',''],['Kb7',''],
+['Ba5','L\'alfiere toglie b6 e c7: il re nero va verso l\'angolo.'],
+['Kb8',''],['Kc6',''],['Kc8',''],
+['Ba6+','Scacco con l\'alfiere chiaro: il re torna in b8.'],
+['Kb8',''],
+['Kb6','Il re bianco controlla a7, b7 e c7.'],
+['Ka8','Il re nero è nell\'angolo.'],
+['Bb4','Mossa d\'attesa: attenzione a non dare stallo, il Nero deve avere una mossa.'],
+['Kb8',''],
+['Bd6+','Scacco: il re deve tornare nell\'angolo.'],
+['Ka8',''],
+['Bb7#','Scacco matto con i due alfieri.']]},
+'Matto con alfiere e cavallo':{fen:'k7/8/1K6/8/8/8/8/2B3N1 w - - 0 1',i:'Qui il re nero è già sul bordo, ma nell\'angolo sbagliato: a8 è chiaro, l\'alfiere è scuro. Guarda come viene spinto lungo il bordo fino all\'angolo h8, del colore dell\'alfiere.',m:[
+['Kc6','Il re bianco toglie b7 e c7.'],
+['Kb8',''],
+['Nh3','Il cavallo deve arrivare al centro dell\'azione: parte da lontano.'],
+['Ka8',''],['Nf4',''],['Kb8',''],['Ne6',''],['Kc8',''],
+['Nc7','Il cavallo in c7 toglie a8 ed e8.'],
+['Kb8',''],
+['Be3','L\'alfiere si prepara a controllare le case scure vicine al re nero.'],
+['Kc8',''],
+['Ba7','Toglie b8: il re nero deve spostarsi verso la colonna d.'],
+['Kd8','Il re nero scappa verso l\'altro angolo.'],
+['Nd5','Il cavallo torna indietro per bloccare la strada.'],
+['Ke8',''],
+['Bd4',''],['Kd8',''],
+['Be5',''],['Kc8',''],
+['Ne7+','Scacco di cavallo: il re torna in d8.'],
+['Kd8',''],
+['Kd6','Il re bianco avanza lungo il bordo insieme a quello nero.'],
+['Ke8',''],['Ke6',''],['Kd8',''],
+['Bb8','Mossa d\'attesa dell\'alfiere.'],
+['Ke8',''],
+['Bc7','Toglie d8: il re nero è spinto verso h8.'],
+['Kf8',''],
+['Nf5','Il cavallo arriva a controllare g7 e h6.'],
+['Ke8',''],
+['Ng7+','Scacco: il re è costretto verso l\'angolo giusto.'],
+['Kf8',''],
+['Kf6',''],['Kg8',''],
+['Ne6','Il cavallo copre f8 e g7: al re nero restano solo h7 e h8.'],
+['Kh8',''],
+['Bf4','Mossa d\'attesa: il Nero deve muovere senza andare in stallo.'],
+['Kg8',''],['Kg6',''],['Kh8',''],
+['Kf7','Il re toglie g8.'],
+['Kh7',''],
+['Nf8+','Scacco di cavallo: il re torna in h8.'],
+['Kh8',''],
+['Be5#','Scacco matto nell\'angolo scuro, del colore dell\'alfiere.']]},
+'La regola del quadrato':{i:'Il quadrato del pedone a4 va da a4 a e8. Il re nero in h8 è fuori: non può raggiungerlo.',m:[
+['a5','Il pedone avanza: il quadrato diventa più piccolo (da a5 a d8).'],
+['Kg7','Il re nero corre verso il pedone, ma è ancora fuori dal quadrato.'],
+['a6','Il quadrato ora va da a6 a c8.'],
+['Kf7',''],
+['a7',''],
+['Ke7','Il re nero è ancora lontano.'],
+['a8=Q','Promozione: la nuova donna è al sicuro e il Bianco vince.']]},
+'Re e pedone: l\'opposizione':{i:'Il re bianco è in sesta davanti al pedone: vince sempre, anche se tocca a lui.',m:[
+['Kd6','Il re si sposta di lato e tiene libere le case davanti al pedone.'],
+['Kd8','Il Nero prende l\'opposizione di fronte al re bianco.'],
+['e6','Il pedone avanza protetto dal re.'],
+['Ke8',''],
+['e7','Il pedone arriva in settima e il re nero deve lasciare e8: l\'unica casa libera è f7.'],
+['Kf7',''],
+['Kd7','Il re bianco controlla e8.'],
+['Kf6',''],
+['e8=Q','Promozione.']]},
+'Re e pedone: difendere la patta':{i:'Il Nero si ritira dritto e prende l\'opposizione: la posizione finisce in stallo.',m:[
+['Ke7','Il re nero resta davanti al pedone.'],
+['Kd5',''],
+['Kd7','Opposizione: i re uno di fronte all\'altro e tocca al Bianco.'],
+['e6+','Il pedone avanza con scacco.'],
+['Ke7','Il re si mette davanti al pedone.'],
+['Ke5',''],
+['Ke8','La mossa chiave: il re si ritira dritto, in e8. Così quando il re bianco arriverà in sesta, il Nero potrà mettersi di fronte.'],
+['Kd6',''],
+['Kd8','Opposizione.'],
+['e7+',''],
+['Ke8','Il re si mette davanti al pedone.'],
+['Ke6','Stallo: il Nero non ha mosse legali. Patta!']]},
+'Il pedone di torre':{i:'Con il re nell\'angolo davanti al pedone di torre, il Bianco non può vincere.',m:[
+['Kg8','Il re resta vicino all\'angolo.'],
+['h6',''],
+['Kh8','Il re nero va nell\'angolo.'],
+['Kf6',''],
+['Kg8',''],
+['Kg6',''],
+['Kh8','Il re nero resta nell\'angolo.'],
+['h7','Stallo: il Nero non ha mosse. Patta!']]},
+'Posizione di Lucena':{i:'Il Bianco taglia il re nero, porta la torre in quarta e costruisce il ponte per riparare il re dagli scacchi.',m:[
+['Rd1+','Prima si spinge il re nero più lontano dal pedone.'],
+['Ke7',''],
+['Rd4','La costruzione del ponte: la torre va in quarta traversa.'],
+['Ra1',''],
+['Kc7','Il re bianco esce dalla casa di promozione.'],
+['Rc1+','Il Nero dà scacco dalla colonna.'],
+['Kb6',''],
+['Rb1+',''],
+['Kc6',''],
+['Rc1+',''],
+['Kb5',''],
+['Rb1+','Ultimo scacco.'],
+['Rb4','Il ponte: la torre para lo scacco e il pedone promuove.']]},
+'Difesa di Philidor':{i:'Il Nero mette la torre sulla sesta traversa e, quando il pedone avanza, dà scacchi da dietro.',m:[
+['Rb6','La torre in sesta: il re bianco non può avanzare.'],
+['e6','Il Bianco avanza il pedone.'],
+['Rb1','La torre va in fondo: ora può dare scacchi da dietro.'],
+['Kd6','Il Bianco minaccia matto con Th8.'],
+['Rd1+','Scacco: il re bianco non ha riparo.'],
+['Ke5',''],
+['Re1+',''],
+['Kf6',''],
+['Rf1+',''],
+['Ke5',''],
+['Re1+','Gli scacchi continuano: la posizione è patta.']]},
+'Torre contro pedone':{i:'La torre blocca la casa di promozione, il re bianco si avvicina e cattura il pedone.',m:[
+['Rf1','La torre controlla la casa di promozione.'],
+['Kd3','Il re nero corre in aiuto del pedone.'],
+['Kg2','Il re bianco attacca il pedone.'],
+['Ke2',''],
+['Rxf2+','Il pedone cade: la torre è protetta dal re. Ora si dà matto con la torre.']]},
+'Donna contro pedone in settima':{i:'La donna obbliga il re nero davanti al pedone e intanto avvicina il re.',m:[
+['Kc3','Il re nero blocca il pedone in g1: il Bianco ne approfitta per avvicinare il re.'],
+['Kh1',''],
+['Qd5','La donna si centralizza.'],
+['Kh2',''],
+['Qe5+','Scacco.'],
+['Kh1',''],
+['Qh8+',''],
+['Kg1','Il re nero torna davanti al pedone.'],
+['Qf6',''],
+['Kh2',''],
+['Qh4+',''],
+['Kg1','Il re nero blocca di nuovo il pedone.'],
+['Kd2','Il re bianco si avvicina.'],
+['Kf1',''],
+['Qe1#','Scacco matto.']]},
+'L\'alfiere sbagliato':{i:'Il re nero sta nell\'angolo h8: l\'alfiere chiaro non può controllare h8.',m:[
+['Kg8','Il re resta vicino all\'angolo.'],
+['Kg6',''],
+['Kh8','Il re torna nell\'angolo.'],
+['h6',''],
+['Kg8',''],
+['h7+',''],
+['Kh8','Il re torna nell\'angolo.'],
+['Bc4','Stallo: il Nero non ha mosse. Patta!']]}};
+function buildDemo(e){const d=DEMO[e.n];if(!d)return null;const fen=d.fen||e.fen,P=E.fromFen(fen),fens=[fen],mv=[];
+ for(const[s,c]of d.m){const L=E.legal(P),n=x=>x.replace(/[+#]/g,''),m=L.find(x=>n(E.san(P,x,L))===n(s));if(!m){console.error('Mossa non valida nella dimostrazione',e.n,s);break}
+  mv.push({f:m.f,t:m.t,san:E.san(P,m,L),c,no:P.full,side:P.side});E.make(P,m);P.u=[];fens.push(E.toFen(P))}
+ return{i:0,fens,mv,intro:d.i,timer:0}}
+const ENDS=Object.assign(mkState(START),{idx:-1,feed:[],done:false,tok:0,plies:0,ok:0,doneList:store.get('endDone',[]),dm:null,demo:false});
+function renderEndList(){const D=ENDS.doneList;let h=`<div class="card"><h2>Lezioni sui finali</h2><p class="tip" style="margin:0">Guarda la dimostrazione mossa per mossa, leggi la spiegazione, poi gioca tu la posizione contro Stockfish. Ti dico se stai vincendo, se hai lasciato sfuggire la vittoria e qual era la mossa giusta. Completate: ${D.length} di ${ENDG.length}.</p></div>`,g='';
  ENDG.forEach((e,i)=>{if(e.g!==g){g=e.g;h+=`<div class="grp">${g}</div>`}const d=D.includes(e.n);h+=`<button class="item" data-i="${i}"><span class="meta"><b>${e.n}</b><span class="pill${d?' ok':''}" style="margin-left:auto">${d?'Completata':e.lv}</span></span><small>${e.goal==='draw'?'Obiettivo: pattare con il Nero':e.goal==='promote'?'Obiettivo: promuovere il pedone':e.goal==='win'?'Obiettivo: vincere':'Obiettivo: dare scacco matto'}</small></button>`});
  $('#elist').innerHTML=h}
-$('#elist').onclick=e=>{const b=e.target.closest('.item');if(b)startEnd(+b.dataset.i)};
+$('#elist').onclick=e=>{const b=e.target.closest('.item');if(b)openDemo(+b.dataset.i)};
+function demoStop(){const d=ENDS.dm;if(d&&d.timer){clearInterval(d.timer);d.timer=0}}
+function openDemo(i){startEnd(i);const st=ENDS;st.dm=buildDemo(ENDG[i]);if(!st.dm||!st.dm.mv.length){st.demo=false;renderAll();return}st.demo=true;demoGo(0)}
+function demoGo(k){const st=ENDS,d=st.dm;if(!d)return;k=Math.max(0,Math.min(d.mv.length,k));d.i=k;st.pos=E.fromFen(d.fens[k]);const m=d.mv[k-1];st.last=m?[m.f,m.t]:null;st.arrows=[];st.hint=null;st.bad=null;st.sel=-1;st.tg=[];st.lock=true;st.score=null;if(k>=d.mv.length)demoStop();renderAll()}
+function demoAuto(){const st=ENDS,d=st.dm;if(!d)return;if(d.timer){demoStop();renderAll();return}if(d.i>=d.mv.length)demoGo(0);
+ d.timer=setInterval(()=>{if(mode!=='end'||!st.demo||st.dm!==d){clearInterval(d.timer);d.timer=0;return}demoGo(d.i+1)},1700);demoGo(d.i+1)}
+function demoPlay(){const st=ENDS;demoStop();st.demo=false;startEnd(st.idx)}
+$('#edF').onclick=()=>{demoStop();demoGo(0)};$('#edP').onclick=()=>{demoStop();demoGo(ENDS.dm.i-1)};$('#edN').onclick=()=>{demoStop();demoGo(ENDS.dm.i+1)};$('#edL').onclick=()=>{demoStop();demoGo(ENDS.dm.mv.length)};$('#edA').onclick=demoAuto;
+$('#edml').onclick=e=>{const b=e.target.closest('[data-k]');if(b){demoStop();demoGo(+b.dataset.k)}};
+$('#etry').onclick=demoPlay;
+$('#edemoB').onclick=()=>openDemo(ENDS.idx);
+$('#eseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='play'){if(ENDS.demo)demoPlay()}else if(!ENDS.demo)openDemo(ENDS.idx)};
 const goalTxt=e=>e.goal==='draw'?'Ottieni la patta: resisti 15 mosse senza perdere, oppure arriva allo stallo o a materiale insufficiente.':e.goal==='promote'?'Promuovi il pedone tenendo la nuova donna.':e.goal==='win'?'Cattura il pedone nemico mantenendo la posizione vincente.':'Dai scacco matto.';
 function startEnd(i){const st=ENDS,e=ENDG[i];st.tok++;st.idx=i;st.done=false;st.pos=E.fromFen(e.fen);st.user=st.pos.side;st.flip=st.user===8;st.last=null;st.hint=null;st.bad=null;st.sel=-1;st.tg=[];st.arrows=[];st.lock=false;st.plies=0;st.ok=0;st.keys=[key(st.pos)];st.score=null;
  st.feed=[{cls:'info',head:'Obiettivo',lines:[goalTxt(e)]}];renderAll()}
@@ -1158,16 +1412,22 @@ async function endUser(m){const st=ENDS,e=ENDG[st.idx],tok=st.tok,pre=clone(st.p
  if(es==='lost')return endFinish(false,'Scacco matto',['Hai subito matto. Riprova.']);if(es==='draw')return endFinish(e.goal==='draw',e.goal==='draw'?'Patta raggiunta!':'La partita è patta.',[e.goal==='draw'?'Hai difeso bene.':'Hai perso il materiale o la vittoria. Riprova.']);
  if(e.goal==='promote'){const myP=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===1),myQ=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===5);if(!myP&&!myQ)return endFinish(false,'Il pedone è caduto',['Riprova seguendo la spiegazione.'])}
  renderAll()}
+function renderDemo(){const st=ENDS,d=st.dm,k=d.i,N=d.mv.length,m=d.mv[k-1],mn=x=>x.no+(x.side?'… ':'. ');
+ $('#ecur').innerHTML=!m?`<div class="fb c-info"><div class="fh"><span class="badge">Dimostrazione</span><b>Posizione di partenza</b></div><p>${d.intro}</p><p class="tip">Premi ▶︎ Auto per vedere tutte le ${Math.ceil(N/2)} mosse, oppure vai avanti e indietro con le frecce.</p></div>`
+  :`<div class="fb c-${m.side===st.user?'best':'opp'}"><div class="fh"><span class="badge">Mossa ${k} di ${N}</span><b>${mn(m)}${it(m.san)}</b></div>${m.c?`<p>${m.c}</p>`:''}${k===N?'<p><b>Fine della dimostrazione.</b> Ora prova tu a giocare la posizione.</p>':''}</div>`;
+ $('#edml').innerHTML=d.mv.map((x,j)=>{const bt=`<button data-k="${j+1}" aria-current="${j+1===k}">${it(x.san)}</button>`;return!x.side||j===0?`<span><i>${mn(x).trim()}</i>${bt}</span>`:bt}).join('');
+ $('#edA').textContent=d.timer?'⏸ Pausa':'▶︎ Auto';$('#edA').setAttribute('aria-label',d.timer?'Metti in pausa':'Riproduci automaticamente');$('#edP').disabled=$('#edF').disabled=k===0;$('#edN').disabled=$('#edL').disabled=k===N}
 function renderEnd(){const st=ENDS,on=st.idx>=0;$('#elist').hidden=on;$('#eact').hidden=!on;if(!on){renderEndList();return}const e=ENDG[st.idx];
  $('#ename').textContent=e.n;$('#egoal').textContent=goalTxt(e);$('#etheory').innerHTML=e.t.map(x=>`<p>${x}</p>`).join('');
+ const dm=st.demo&&st.dm;$('#edemo').hidden=!dm;$('#eplay').hidden=!!dm;$('#eseg').hidden=!DEMO[e.n];for(const b of $('#eseg').children)b.setAttribute('aria-pressed',(b.dataset.v==='demo')===!!dm);$('#edemoB').hidden=!DEMO[e.n];if(dm){renderDemo();return}
  $('#efeed').innerHTML=st.feed.slice(0,6).map(f=>`<div class="fb c-${f.cls}"><div class="fh">${f.label?`<span class="badge">${f.label}</span>`:''}<b>${f.head}</b></div>${f.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
  $('#ehint').disabled=st.done||st.lock}
-$('#eback').onclick=()=>{ENDS.tok++;ENDS.idx=-1;ENDS.pos=E.fromFen(START);ENDS.last=null;ENDS.arrows=[];ENDS.hint=null;renderAll()};
-$('#erst').onclick=()=>startEnd(ENDS.idx);
+$('#eback').onclick=()=>{demoStop();ENDS.demo=false;ENDS.tok++;ENDS.idx=-1;ENDS.pos=E.fromFen(START);ENDS.last=null;ENDS.arrows=[];ENDS.hint=null;renderAll()};
+$('#erst').onclick=()=>{demoStop();ENDS.demo=false;startEnd(ENDS.idx)};
 $('#ehint').onclick=async()=>{const st=ENDS,tok=st.tok;if(st.done||st.lock)return;if(!SF.ready){st.feed.unshift({cls:'info',head:'Suggerimento non disponibile',lines:['Stockfish non è ancora pronto.']});renderAll();return}
  $('#ehint').disabled=true;const r=await SF.go(E.toFen(st.pos),{time:700});if(tok!==st.tok)return;const b=r&&byUci(st.pos,r.best);if(!b)return;st.arrows=[[b.f,b.t,'#138a6e']];
  st.feed.unshift({cls:'info',head:'Suggerimento: '+it(E.san(clone(st.pos),b)),lines:['È la mossa più forte secondo Stockfish.']});renderAll()};
-function endUnder(){const st=ENDS;if(st.idx<0)return'<span>Scegli un finale dalla lista.</span>';return`<span>Giochi con il <b>${st.user?'Nero':'Bianco'}</b> · mosse ${Math.ceil(st.plies)}</span><span>${st.score!=null?'Valutazione <b>'+fmt(st.score,0)+'</b>':''}</span>`}
+function endUnder(){const st=ENDS;if(st.idx<0)return'<span>Scegli un finale dalla lista.</span>';if(st.demo&&st.dm)return`<span><b>Dimostrazione</b> · mossa ${st.dm.i} di ${st.dm.mv.length}</span><span>Lato del ${st.user?'Nero':'Bianco'}</span>`;return`<span>Giochi con il <b>${st.user?'Nero':'Bianco'}</b> · mosse ${Math.ceil(st.plies)}</span><span>${st.score!=null?'Valutazione <b>'+fmt(st.score,0)+'</b>':''}</span>`}
 /* ---------- shell ---------- */
 const MODES=['home','play','pr','arc','ana','open','puz','end'];
 function setMode(m){const was=mode;mode=m;for(const k of MODES){$('#t-'+k).setAttribute('aria-selected',k===m);$('#p-'+k).hidden=k!==m}$('#mainw').hidden=m==='home';if(was==='ana'&&m!=='ana')SF.stop('ana');if(m==='ana')anEval();if(m==='pr')loadPuz();renderAll()}
