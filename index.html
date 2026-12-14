@@ -268,7 +268,7 @@ nav button[aria-selected=true]{background:linear-gradient(180deg,#f3e3c7,#e2c79d
     </div>
     <div id="eplay" class="pan">
      <div id="efeed" class="feed"></div>
-     <div class="btns"><button class="btn" id="ehint">Suggerimento</button><button class="btn pri" id="erst">Ricomincia</button><button class="btn" id="edemoB">Rivedi la dimostrazione</button></div>
+     <div class="btns"><button class="btn pri" id="eundo">Annulla mossa</button><button class="btn" id="ehint">Suggerimento</button><button class="btn" id="erst">Ricomincia</button><button class="btn" id="edemoB">Rivedi la dimostrazione</button></div>
     </div>
     <details class="card" open><summary>Come si fa</summary><div id="etheory" style="font-size:15px"></div></details>
    </div>
@@ -1085,56 +1085,56 @@ $('#p-home').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;cons
 $('#logo').onclick=$('#bh').onclick=()=>setMode('home');
 /* ---------- endgames ---------- */
 const ENDG=[
-{g:'Matti di base',n:'Matto con donna e re',lv:'Principiante',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',goal:'mate',fail:300,
+{g:'Matti di base',n:'Matto con donna e re',r:'tieni la donna a un salto di cavallo dal re nemico e controlla sempre che abbia almeno una mossa.',lv:'Principiante',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',goal:'mate',fail:300,
  t:['Il matto più importante da sapere. La donna da sola spinge il re nemico verso il bordo, poi serve l\'aiuto del tuo re.',
  'Metodo: metti la donna a una mossa di cavallo dal re nemico e seguilo così, restringendo la sua "gabbia" a ogni mossa. Quando è sul bordo, fermati e porta il tuo re vicino.',
  'Attenzione allo stallo: quando il re nemico ha poche case, controlla sempre che abbia almeno una mossa legale prima di avvicinare il tuo re.']},
-{g:'Matti di base',n:'Matto con due torri',lv:'Principiante',fen:'8/8/3k4/8/8/8/8/R3K2R w - - 0 1',goal:'mate',fail:300,
+{g:'Matti di base',n:'Matto con due torri',r:'le torri si danno il cambio, una taglia e l\'altra dà scacco. Se il re attacca una torre, spostala lontano.',lv:'Principiante',fen:'8/8/3k4/8/8/8/8/R3K2R w - - 0 1',goal:'mate',fail:300,
  t:['Il "matto a scala": le due torri si alternano su traverse vicine e spingono il re verso il bordo, una traversa alla volta.',
  'Una torre taglia il re, l\'altra dà scacco sulla traversa successiva. Se il re si avvicina a una torre, spostala lontano sull\'altro lato della scacchiera.',
  'Non serve il tuo re: bastano le torri.']},
-{g:'Matti di base',n:'Matto con la torre',lv:'Intermedio',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',goal:'mate',fail:300,
+{g:'Matti di base',n:'Matto con la torre',r:'dai scacco con la torre solo quando i re sono in opposizione, altrimenti fai una mossa d\'attesa.',lv:'Intermedio',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',goal:'mate',fail:300,
  t:['Con una sola torre serve il re. La torre taglia il re nemico in un rettangolo che diventa sempre più piccolo.',
  'Porta il tuo re di fronte a quello nemico (opposizione): a quel punto lo scacco di torre lo spinge indietro di una traversa.',
  'Quando non c\'è opposizione, fai una mossa d\'attesa con la torre restando sulla stessa linea. Il matto arriva sul bordo con i re uno di fronte all\'altro.']},
-{g:'Matti di base',n:'Matto con i due alfieri',lv:'Avanzato',fen:'8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1',goal:'mate',fail:300,
+{g:'Matti di base',n:'Matto con i due alfieri',r:'tieni gli alfieri vicini e protetti, e spingi il re nemico con il tuo re.',lv:'Avanzato',fen:'8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1',goal:'mate',fail:300,
  t:['I due alfieri affiancati formano un muro diagonale che il re non può attraversare.',
  'Usa alfieri e re insieme per spingere il re nemico verso un angolo qualsiasi: il matto si dà solo nell\'angolo.',
  'Attenzione: gli alfieri possono essere attaccati dal re, tienili protetti o lontani. Ricorda lo stallo.']},
-{g:'Matti di base',n:'Matto con alfiere e cavallo',lv:'Esperto',fen:'8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1',goal:'mate',fail:null,
+{g:'Matti di base',n:'Matto con alfiere e cavallo',r:'il matto si dà solo nell\'angolo del colore dell\'alfiere. Tieni i pezzi protetti.',lv:'Esperto',fen:'8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1',goal:'mate',fail:80,
  t:['Il matto di base più difficile: si può dare solo nell\'angolo del colore dell\'alfiere, in al massimo 33 mosse.',
  'Prima spingi il re al bordo con re, alfiere e cavallo. Se va nell\'angolo sbagliato, lo trasferisci lungo il bordo con la manovra a "W" del cavallo.',
  'Ci vuole pazienza: se non ci riesci entro 50 mosse senza catture la partita è patta.']},
-{g:'Finali di pedoni',n:'La regola del quadrato',lv:'Principiante',fen:'7k/8/8/8/P7/8/8/6K1 w - - 0 1',goal:'promote',fail:150,
+{g:'Finali di pedoni',n:'La regola del quadrato',r:'il re nero è fuori dal quadrato: basta spingere il pedone.',lv:'Principiante',fen:'7k/8/8/8/P7/8/8/6K1 w - - 0 1',goal:'promote',fail:150,
  t:['Per sapere se il re raggiunge un pedone che corre a promozione, immagina un quadrato con un lato dal pedone alla casa di promozione.',
  'Se il re nemico può entrare nel quadrato con la sua mossa, prende il pedone. Se è fuori, il pedone promuove da solo.',
  'Qui il re nero è fuori dal quadrato: spingi il pedone senza perdere tempo.']},
-{g:'Finali di pedoni',n:'Re e pedone: l\'opposizione',lv:'Intermedio',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',goal:'promote',fail:150,
+{g:'Finali di pedoni',n:'Re e pedone: l\'opposizione',r:'tieni il re davanti al pedone e usa l\'opposizione per guadagnare spazio.',lv:'Intermedio',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',goal:'promote',fail:150,
  t:['L\'opposizione: due re uno di fronte all\'altro con una casa in mezzo. Chi NON deve muovere ha l\'opposizione e costringe l\'altro a cedere.',
  'Con il re sulla sesta traversa davanti al pedone vinci sempre: il re accompagna il pedone e impedisce al re nemico di mettersi davanti.',
  'Muovi il re di lato per guadagnare le case davanti al pedone, poi spingi.']},
-{g:'Finali di pedoni',n:'Re e pedone: difendere la patta',lv:'Intermedio',fen:'4k3/8/8/4P3/4K3/8/8/8 b - - 0 1',goal:'draw',fail:-400,
+{g:'Finali di pedoni',n:'Re e pedone: difendere la patta',r:'ritirati dritto verso la casa di promozione e prendi l\'opposizione quando il re bianco si avvicina.',lv:'Intermedio',fen:'4k3/8/8/4P3/4K3/8/8/8 b - - 0 1',goal:'draw',fail:-400,
  t:['Giochi con il Nero. Il segreto della difesa è mettere il re davanti al pedone e prendere l\'opposizione quando il re bianco si avvicina.',
  'Ritirati sempre dritto verso la casa di promozione, non di lato. Quando il re bianco arriva sulla sesta, tu devi essere davanti a lui.',
  'Se il Bianco spinge il pedone sulla settima con scacco, mettiti davanti: finisce in stallo o il pedone cade.']},
-{g:'Finali di pedoni',n:'Il pedone di torre',lv:'Principiante',fen:'7k/8/6K1/7P/8/8/8/8 b - - 0 1',goal:'draw',fail:-400,
+{g:'Finali di pedoni',n:'Il pedone di torre',r:'resta con il re nell\'angolo davanti al pedone (h8, g8, h7).',lv:'Principiante',fen:'7k/8/6K1/7P/8/8/8/8 b - - 0 1',goal:'draw',fail:-400,
  t:['Giochi con il Nero. Il pedone di torre è speciale: se il re difensore arriva nell\'angolo davanti al pedone, la partita è patta.',
  'Il re bianco non può cacciarti dall\'angolo senza darti stallo. Resta tra h8 e g8 (o h7) e lascia che il Bianco provi.']},
-{g:'Finali di torre',n:'Posizione di Lucena',lv:'Avanzato',fen:'1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1',goal:'promote',fail:200,
+{g:'Finali di torre',n:'Posizione di Lucena',r:'taglia il re nemico, porta la torre in quarta traversa e costruisci il ponte.',lv:'Avanzato',fen:'1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1',goal:'promote',fail:200,
  t:['La posizione vincente più importante dei finali di torre: il tuo pedone è in settima e il re è sulla casa di promozione.',
  'Prima taglia il re nemico con la torre sulla colonna. Poi porta la torre sulla quarta traversa: è la "costruzione del ponte".',
  'Il tuo re esce dall\'angolo, e quando la torre nemica dà scacchi la tua torre si mette in mezzo e para lo scacco.']},
-{g:'Finali di torre',n:'Difesa di Philidor',lv:'Avanzato',fen:'4k3/7R/8/3KP3/8/8/8/1r6 b - - 0 1',goal:'draw',fail:-400,
+{g:'Finali di torre',n:'Difesa di Philidor',r:'torre sulla sesta traversa finché il pedone non avanza, poi in fondo per dare scacchi da dietro.',lv:'Avanzato',fen:'4k3/7R/8/3KP3/8/8/8/1r6 b - - 0 1',goal:'draw',fail:-400,
  t:['Giochi con il Nero. La difesa più importante: con il re davanti al pedone, metti la torre sulla tua terza traversa (qui la sesta, b6).',
  'Così il re bianco non può avanzare. Quando il Bianco spinge il pedone in sesta, la tua torre va in fondo e dà scacchi da dietro: il re bianco non trova riparo.']},
-{g:'Finali di torre',n:'Torre contro pedone',lv:'Intermedio',fen:'8/8/8/8/8/8/2k2p2/6RK w - - 0 1',goal:'win',fail:300,
+{g:'Finali di torre',n:'Torre contro pedone',r:'controlla la casa di promozione con la torre e avvicina il re al pedone.',lv:'Intermedio',fen:'8/8/8/8/8/8/2k2p2/6RK w - - 0 1',goal:'win',fail:300,
  t:['La torre di solito vince contro un pedone, se il tuo re arriva in tempo.',
  'Tieni la torre dietro al pedone o sulla casa di promozione, e porta il re verso il pedone. Cattura il pedone, poi completa il matto con la torre.']},
-{g:'Donna contro pedone',n:'Donna contro pedone in settima',lv:'Intermedio',fen:'8/8/8/8/8/1K6/Q5p1/6k1 w - - 0 1',goal:'win',fail:300,
+{g:'Donna contro pedone',n:'Donna contro pedone in settima',r:'con scacchi e inchiodature costringi il re davanti al pedone, poi avvicina il tuo re.',lv:'Intermedio',fen:'8/8/8/8/8/1K6/Q5p1/6k1 w - - 0 1',goal:'win',fail:300,
  t:['Un pedone in settima sostenuto dal re è pericoloso, ma la donna vince contro un pedone di cavallo o centrale.',
  'Metodo: con scacchi e inchiodature costringi il re nemico a mettersi davanti al pedone. Ogni volta guadagni un tempo per avvicinare il tuo re.',
  'Ripeti finché il tuo re è abbastanza vicino da prendere il pedone. Attenzione: con i pedoni di torre o di alfiere spesso è patta per stallo.']},
-{g:'Casi speciali di patta',n:'L\'alfiere sbagliato',lv:'Intermedio',fen:'7k/8/8/6KP/8/8/8/5B2 b - - 0 1',goal:'draw',fail:-400,
+{g:'Casi speciali di patta',n:'L\'alfiere sbagliato',r:'resta con il re nell\'angolo h8 o vicino.',lv:'Intermedio',fen:'7k/8/8/6KP/8/8/8/5B2 b - - 0 1',goal:'draw',fail:-400,
  t:['Giochi con il Nero. Alfiere e pedone di torre non vincono se l\'alfiere non controlla la casa di promozione (qui h8 è scura, l\'alfiere è chiaro).',
  'Resta con il re nell\'angolo h8 o vicino: il Bianco non può cacciarti senza darti stallo.']}];
 /* ---------- endgame demos ---------- */
@@ -1369,7 +1369,7 @@ function buildDemo(e){const d=DEMO[e.n];if(!d)return null;const fen=d.fen||e.fen
  for(const[s,c]of d.m){const L=E.legal(P),n=x=>x.replace(/[+#]/g,''),m=L.find(x=>n(E.san(P,x,L))===n(s));if(!m){console.error('Mossa non valida nella dimostrazione',e.n,s);break}
   mv.push({f:m.f,t:m.t,san:E.san(P,m,L),c,no:P.full,side:P.side});E.make(P,m);P.u=[];fens.push(E.toFen(P))}
  return{i:0,fens,mv,intro:d.i,timer:0}}
-const ENDS=Object.assign(mkState(START),{idx:-1,feed:[],done:false,tok:0,plies:0,ok:0,doneList:store.get('endDone',[]),dm:null,demo:false});
+const ENDS=Object.assign(mkState(START),{idx:-1,feed:[],done:false,tok:0,plies:0,ok:0,doneList:store.get('endDone',[]),dm:null,demo:false,hist:[],err:false});
 function renderEndList(){const D=ENDS.doneList;let h=`<div class="card"><h2>Lezioni sui finali</h2><p class="tip" style="margin:0">Guarda la dimostrazione mossa per mossa, leggi la spiegazione, poi gioca tu la posizione contro Stockfish. Ti dico se stai vincendo, se hai lasciato sfuggire la vittoria e qual era la mossa giusta. Completate: ${D.length} di ${ENDG.length}.</p></div>`,g='';
  ENDG.forEach((e,i)=>{if(e.g!==g){g=e.g;h+=`<div class="grp">${g}</div>`}const d=D.includes(e.n);h+=`<button class="item" data-i="${i}"><span class="meta"><b>${e.n}</b><span class="pill${d?' ok':''}" style="margin-left:auto">${d?'Completata':e.lv}</span></span><small>${e.goal==='draw'?'Obiettivo: pattare con il Nero':e.goal==='promote'?'Obiettivo: promuovere il pedone':e.goal==='win'?'Obiettivo: vincere':'Obiettivo: dare scacco matto'}</small></button>`});
  $('#elist').innerHTML=h}
@@ -1386,21 +1386,41 @@ $('#etry').onclick=demoPlay;
 $('#edemoB').onclick=()=>openDemo(ENDS.idx);
 $('#eseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='play'){if(ENDS.demo)demoPlay()}else if(!ENDS.demo)openDemo(ENDS.idx)};
 const goalTxt=e=>e.goal==='draw'?'Ottieni la patta: resisti 15 mosse senza perdere, oppure arriva allo stallo o a materiale insufficiente.':e.goal==='promote'?'Promuovi il pedone tenendo la nuova donna.':e.goal==='win'?'Cattura il pedone nemico mantenendo la posizione vincente.':'Dai scacco matto.';
-function startEnd(i){const st=ENDS,e=ENDG[i];st.tok++;st.idx=i;st.done=false;st.pos=E.fromFen(e.fen);st.user=st.pos.side;st.flip=st.user===8;st.last=null;st.hint=null;st.bad=null;st.sel=-1;st.tg=[];st.arrows=[];st.lock=false;st.plies=0;st.ok=0;st.keys=[key(st.pos)];st.score=null;
- st.feed=[{cls:'info',head:'Obiettivo',lines:[goalTxt(e)]}];renderAll()}
-async function evalUser(fen,side,tok){if(!SF.ready)return null;const r=await SF.go(fen,{time:450});if(tok!==ENDS.tok||!r||!r.lines.length)return null;const s=r.lines[0].s;return E.fromFen(fen).side===side?s:-s}
+function startEnd(i){const st=ENDS,e=ENDG[i];st.tok++;st.idx=i;st.done=false;st.pos=E.fromFen(e.fen);st.user=st.pos.side;st.flip=st.user===8;st.last=null;st.hint=null;st.bad=null;st.sel=-1;st.tg=[];st.arrows=[];st.lock=false;st.plies=0;st.ok=0;st.keys=[key(st.pos)];st.score=null;st.hist=[];st.err=false;
+ st.feed=[{cls:'info',head:'Obiettivo',lines:[goalTxt(e),'Se sbagli ti spiego perché, e con «Annulla mossa» torni indietro senza ricominciare.']}];renderAll()}
+async function evalUser(fen,side,tok){if(!SF.ready)return null;const r=await SF.go(fen,{time:450});if(tok!==ENDS.tok||!r||!r.lines.length)return null;const s=r.lines[0].s;return{v:E.fromFen(fen).side===side?s:-s,best:r.best}}
 function endState(){const st=ENDS,P=st.pos,L=E.legal(P);if(!L.length)return E.inCheck(P)?(P.side===st.user?'lost':'mate'):'draw';if(P.half>=100)return'draw';const k=key(P);if(st.keys.filter(x=>x===k).length>=3)return'draw';
  const pc=P.b.filter(p=>p&&(p&7)!==6);if(!pc.length||(pc.length===1&&[2,3].includes(pc[0]&7)))return'draw';return null}
 function endFinish(ok,head,lines){const st=ENDS,e=ENDG[st.idx];st.done=true;st.lock=false;if(ok&&!st.doneList.includes(e.n)){st.doneList.push(e.n);store.set('endDone',st.doneList)}
  st.feed.unshift({cls:ok?'best':'blun',label:ok?'Completata':'Da rifare',head,lines});renderAll()}
+const PRON={1:'lo',2:'lo',3:'lo',4:'la',5:'la'};
+function whyErr(e,pre,m,post,rep,me){const L=[],Opp=me?'Il Bianco':'Il Nero',rm=rep&&byUci(post,rep),ar=[];
+ if(rm){const rs=it(E.san(clone(post),rm));ar.push([rm.f,rm.t,'#c62828']);
+  if(rm.c&&(rm.c&8)===me){const t=rm.c&7;L.push(t===1?`${Opp} risponde ${rs} e cattura il tuo pedone.`:`Lasci ${ART[t]} senza difesa: ${me?'il Bianco':'il Nero'} risponde ${rs} e ${PRON[t]} cattura.`)}
+  else if(e.goal==='draw'){const f=feats(post,rm);L.push(`${Opp} risponde ${rs}${f.length?', che '+join(f):''}, e ora la posizione è vinta per lui.`)}
+  else if(e.goal==='promote')L.push(`${Opp} risponde ${rs} e riesce a fermare il pedone: la posizione diventa patta.`);
+  else L.push(`${Opp} risponde ${rs} e riesce a salvarsi: la vittoria è sfumata.`)}
+ else L.push(e.goal==='draw'?'Dopo questa mossa il Bianco vince.':'Dopo questa mossa la vittoria è sfumata.');
+ return{L,ar}}
+async function endMistake(head,lines,ar,pre){const st=ENDS,e=ENDG[st.idx],tok=st.tok;st.err=true;st.lock=true;st.arrows=ar||[];
+ st.feed.unshift({cls:'blun',label:'Errore',head,lines:[...lines,'Calcolo la mossa giusta…']});renderAll();
+ let tail=[];if(pre&&SF.ready){const r=await SF.go(E.toFen(pre),{time:500});if(tok!==st.tok)return;const b=r&&byUci(pre,r.best);
+  if(b){const f=feats(pre,b);tail.push(`Era meglio ${it(E.san(clone(pre),b))}${f.length?', che '+join(f):''}.`);st.arrows=[...st.arrows,[b.f,b.t,'#138a6e']]}}
+ if(e.r)tail.push('Ricorda: '+e.r);tail.push('Premi «Annulla mossa» per tornare indietro e riprovare.');
+ st.feed[0].lines=[...lines,...tail];renderAll()}
+function endUndo(){const st=ENDS;if(!st.hist.length)return;const h=st.hist.pop();st.tok++;st.pos=E.fromFen(h.fen);st.keys=h.keys;st.plies=h.plies;st.last=h.last;st.score=h.score;
+ st.done=false;st.err=false;st.lock=false;st.arrows=[];st.hint=null;st.bad=null;st.sel=-1;st.tg=[];
+ st.feed.unshift({cls:'info',head:'Mossa annullata',lines:['Tocca di nuovo a te: prova un\'altra mossa.'],compact:true});if(st.feed.length>12)st.feed.length=12;renderAll()}
+const DRAWWHY={stalemate:'È stallo: il re avversario non è sotto scacco ma non ha nessuna mossa legale, quindi la partita finisce patta. Prima di stringerlo, lasciagli sempre almeno una casa libera.',rep:'La stessa posizione si è ripetuta tre volte: la partita è patta.',fifty:'Sono passate 50 mosse senza catture né mosse di pedone: la partita è patta.',mat:'Non c\'è più abbastanza materiale per dare matto: la partita è patta.'};
+function drawKind(){const st=ENDS,P=st.pos;if(!E.legal(P).length)return'stalemate';if(P.half>=100)return'fifty';const k=key(P);if(st.keys.filter(x=>x===k).length>=3)return'rep';return'mat'}
 async function endUser(m){const st=ENDS,e=ENDG[st.idx],tok=st.tok,pre=clone(st.pos),S=E.san(st.pos,m),me=st.user;st.hint=null;st.bad=null;st.arrows=[];
+ st.hist.push({fen:E.toFen(pre),keys:st.keys.slice(),plies:st.plies,last:st.last,score:st.score});
  E.make(st.pos,m);st.pos.u=[];st.last=[m.f,m.t];st.keys.push(key(st.pos));st.plies++;st.lock=true;renderAll();
  let es=endState();if(es==='mate')return endFinish(e.goal!=='draw','Scacco matto!',[e.goal==='mate'?'Hai completato la lezione.':'Hai vinto la partita.']);
- if(es==='draw')return endFinish(e.goal==='draw',e.goal==='draw'?'Patta raggiunta!':'La partita è patta.',[e.goal==='draw'?'Hai difeso bene.':'Stallo o patta: attento a lasciare almeno una mossa al re nemico e a non perdere materiale.']);
- const v=await evalUser(E.toFen(st.pos),me,tok);if(tok!==st.tok)return;st.score=v==null?null:(me?-v:v);
+ if(es==='draw'){if(e.goal==='draw')return endFinish(true,'Patta raggiunta!',['Hai difeso bene.']);return endMistake(it(S)+' è un errore',[DRAWWHY[drawKind()]],null,pre)}
+ const ev=await evalUser(E.toFen(st.pos),me,tok);if(tok!==st.tok)return;const v=ev&&ev.v;st.score=v==null?null:(me?-v:v);
  let line=null;
- if(v!=null&&e.fail!=null&&((e.goal!=='draw'&&v<e.fail)||(e.goal==='draw'&&v<e.fail))){const r=await SF.go(E.toFen(pre),{time:450});if(tok!==st.tok)return;const b=r&&byUci(pre,r.best);
-  const lines=[e.goal==='draw'?'Dopo questa mossa il Bianco vince.':'Dopo questa mossa la vittoria è sfumata.'];if(b){lines.push(`Era meglio ${it(E.san(clone(pre),b))}.`);st.arrows=[[b.f,b.t,'#138a6e']]}st.lock=false;return endFinish(false,it(S)+' è un errore',lines)}
+ if(v!=null&&e.fail!=null&&v<e.fail){const w=whyErr(e,pre,m,st.pos,ev.best,me);return endMistake(it(S)+' è un errore',w.L,w.ar,pre)}
  if(e.goal==='promote'&&m.pr&&v!=null&&v>=500)return endFinish(true,'Pedone promosso!',['La nuova donna è al sicuro: la vittoria è ormai certa.']);
  if(e.goal==='win'){const op=st.pos.b.filter(p=>p&&(p&8)!==me&&(p&7)!==6);if(!op.length&&(v==null||v>=500))return endFinish(true,'Pedone catturato!',['Ora il matto con la tua torre o donna è una formalità.'])}
  if(v!=null){const mt=Math.abs(v)>MATE-500?Math.ceil((MATE-Math.abs(v))/2):0;line=mt&&v>0?`Matto in ${mt} con il gioco migliore.`:e.goal==='draw'?'La posizione resta patta.':'Stai mantenendo la vittoria.'}
@@ -1409,8 +1429,9 @@ async function endUser(m){const st=ENDS,e=ENDG[st.idx],tok=st.tok,pre=clone(st.p
  let u;if(SF.ready){const r=await SF.go(E.toFen(st.pos),{time:500});u=r&&r.best}else{const q=await ask({cmd:'best',fen:E.toFen(st.pos),depth:10,time:1200});u=q&&q.u}
  if(tok!==st.tok)return;const om=u&&byUci(st.pos,u);if(!om){st.lock=false;renderAll();return}await sleep(250);if(tok!==st.tok)return;const os=E.san(st.pos,om);E.make(st.pos,om);st.pos.u=[];st.last=[om.f,om.t];st.keys.push(key(st.pos));st.lock=false;
  st.feed.unshift({cls:'opp',head:'Risposta: '+it(os),lines:[]});es=endState();
- if(es==='lost')return endFinish(false,'Scacco matto',['Hai subito matto. Riprova.']);if(es==='draw')return endFinish(e.goal==='draw',e.goal==='draw'?'Patta raggiunta!':'La partita è patta.',[e.goal==='draw'?'Hai difeso bene.':'Hai perso il materiale o la vittoria. Riprova.']);
- if(e.goal==='promote'){const myP=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===1),myQ=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===5);if(!myP&&!myQ)return endFinish(false,'Il pedone è caduto',['Riprova seguendo la spiegazione.'])}
+ if(es==='lost')return endMistake('Hai subito scacco matto',[`Dopo ${it(S)} l'avversario dà matto con ${it(os)}.`],null,pre);
+ if(es==='draw'){if(e.goal==='draw')return endFinish(true,'Patta raggiunta!',['Hai difeso bene.']);return endMistake(`Dopo ${it(S)} la partita è patta`,[om.c&&(om.c&8)===me?`L'avversario risponde ${it(os)} e cattura ${ART[om.c&7]}: ${DRAWWHY.mat.charAt(0).toLowerCase()+DRAWWHY.mat.slice(1)}`:DRAWWHY[drawKind()]],[[om.f,om.t,'#c62828']],pre)}
+ if(e.goal==='promote'){const myP=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===1),myQ=st.pos.b.some(p=>p&&(p&8)===me&&(p&7)===5);if(!myP&&!myQ)return endMistake('Il pedone è caduto',[`Dopo ${it(S)} l'avversario risponde ${it(os)} e cattura il pedone.`],[[om.f,om.t,'#c62828']],pre)}
  renderAll()}
 function renderDemo(){const st=ENDS,d=st.dm,k=d.i,N=d.mv.length,m=d.mv[k-1],mn=x=>x.no+(x.side?'… ':'. ');
  $('#ecur').innerHTML=!m?`<div class="fb c-info"><div class="fh"><span class="badge">Dimostrazione</span><b>Posizione di partenza</b></div><p>${d.intro}</p><p class="tip">Premi ▶︎ Auto per vedere tutte le ${Math.ceil(N/2)} mosse, oppure vai avanti e indietro con le frecce.</p></div>`
@@ -1421,8 +1442,9 @@ function renderEnd(){const st=ENDS,on=st.idx>=0;$('#elist').hidden=on;$('#eact')
  $('#ename').textContent=e.n;$('#egoal').textContent=goalTxt(e);$('#etheory').innerHTML=e.t.map(x=>`<p>${x}</p>`).join('');
  const dm=st.demo&&st.dm;$('#edemo').hidden=!dm;$('#eplay').hidden=!!dm;$('#eseg').hidden=!DEMO[e.n];for(const b of $('#eseg').children)b.setAttribute('aria-pressed',(b.dataset.v==='demo')===!!dm);$('#edemoB').hidden=!DEMO[e.n];if(dm){renderDemo();return}
  $('#efeed').innerHTML=st.feed.slice(0,6).map(f=>`<div class="fb c-${f.cls}"><div class="fh">${f.label?`<span class="badge">${f.label}</span>`:''}<b>${f.head}</b></div>${f.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
- $('#ehint').disabled=st.done||st.lock}
+ $('#ehint').disabled=st.done||st.lock;$('#eundo').disabled=!st.hist||!st.hist.length}
 $('#eback').onclick=()=>{demoStop();ENDS.demo=false;ENDS.tok++;ENDS.idx=-1;ENDS.pos=E.fromFen(START);ENDS.last=null;ENDS.arrows=[];ENDS.hint=null;renderAll()};
+$('#eundo').onclick=endUndo;
 $('#erst').onclick=()=>{demoStop();ENDS.demo=false;startEnd(ENDS.idx)};
 $('#ehint').onclick=async()=>{const st=ENDS,tok=st.tok;if(st.done||st.lock)return;if(!SF.ready){st.feed.unshift({cls:'info',head:'Suggerimento non disponibile',lines:['Stockfish non è ancora pronto.']});renderAll();return}
  $('#ehint').disabled=true;const r=await SF.go(E.toFen(st.pos),{time:700});if(tok!==st.tok)return;const b=r&&byUci(st.pos,r.best);if(!b)return;st.arrows=[[b.f,b.t,'#138a6e']];
